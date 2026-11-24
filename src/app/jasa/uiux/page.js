@@ -1,47 +1,39 @@
 "use client";
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { 
+  Palette, 
+  Send, 
+  X, 
+  ShieldCheck, 
+  Zap, 
+  Layers, 
+  ArrowUpRight 
+} from "lucide-react";
 
 export default function JasaUiUxPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState({ name: "", price: 0 });
+  const [selectedService, setSelectedService] = useState({ title: "", price: 0 });
   const [formData, setFormData] = useState({ name: "", desc: "", offer: "" });
   const [errorPrice, setErrorPrice] = useState(false);
 
-  // Data Layanan UI/UX
   const services = [
-    { id: 1, title: "Landing Page UI", type: "Web", icon: "🎨", theme: "blue", price: 150000, desc: "Desain satu halaman khusus konversi dengan visual modern yang memukau klien Anda." },
-    { id: 2, title: "Mobile App UI", type: "App", icon: "📱", theme: "indigo", price: 100000, desc: "Desain antarmuka iOS/Android yang ramah pengguna dan pixel-perfect. (Harga per screen)" },
-    { id: 3, title: "Web Dashboard", type: "System", icon: "📊", theme: "sky", price: 500000, desc: "Penyusunan data kompleks menjadi tampilan dashboard yang bersih & teratur." },
-    { id: 4, title: "Design System", type: "Foundation", icon: "💎", theme: "brand", price: 750000, desc: "Membangun aset digital konsisten: Komponen, warna, & dokumentasi Figma Pro.", isFeatured: true },
-    { id: 5, title: "UX Audit", type: "Research", icon: "🔍", theme: "emerald", price: 200000, desc: "Analisis mendalam alur pengguna untuk menemukan masalah UX di sistem Anda." },
-    { id: 6, title: "Wireframing", type: "Structure", icon: "📑", theme: "slate", price: 100000, desc: "Pemetaan struktur layout (Low-Fidelity) sebelum tahap desain visual dimulai." },
-    { id: 7, title: "Prototyping", type: "Interactive", icon: "🖱️", theme: "rose", price: 250000, desc: "Clickable prototype interaktif di Figma untuk keperluan demo atau testing." },
-    { id: 8, title: "UI Redesign", type: "Revamp", icon: "🔄", theme: "orange", price: 350000, desc: "Ubah UI kaku Anda menjadi desain modern kelas dunia agar pengguna tidak bosan." },
-    { id: 9, title: "Micro UI Motion", type: "Animation", icon: "✨", theme: "purple", price: 150000, desc: "Animasi transisi halus dan interaksi tombol untuk pengalaman pengguna yang mewah." },
-    { id: 10, title: "Custom Concept", type: "Idea", icon: "⚙️", theme: "slate", price: "Flexible", desc: "Ide liar atau konsep sistem yang unik? Kami bantu merancang logikanya dari nol." }
+    { id: 1, title: "Landing Page UI", type: "Web", icon: "🎨", price: 150000, desc: "Desain antarmuka satu halaman fokus konversi tinggi dengan hierarki visual modern dan aset siap koding.", isFeatured: true },
+    { id: 2, title: "Mobile App UI", type: "iOS & Android", icon: "📱", price: 100000, desc: "Desain antarmuka aplikasi mobile pixel-perfect berbasis guideline Material / iOS HIG. (Estimasi per screen)." },
+    { id: 3, title: "Web Dashboard UI", type: "SaaS & CRM", icon: "📊", price: 500000, desc: "Penyusunan data kompleks menjadi antarmuka dashboard admin yang bersih, informatif, dan terstruktur.", isFeatured: true },
+    { id: 4, title: "Design System Foundation", type: "Enterprise", icon: "💎", price: 750000, desc: "Pembangunan aset digital konsisten: typography scale, color variables, auto-layout components di Figma Pro.", isFeatured: true },
+    { id: 5, title: "UX Audit & Usability", type: "Research", icon: "🔍", price: 200000, desc: "Analisis alur pengguna mendalam untuk menemukan friction point dan rekomendasi solusi perbaikan konversi." },
+    { id: 6, title: "Wireframing (Lo-Fi)", type: "Structure", icon: "📑", price: 100000, desc: "Pemetaan tata letak kerangka dasar (Low-Fidelity) sebelum masuk ke fase eksplorasi visual visual identity." },
+    { id: 7, title: "Clickable Figma Prototype", type: "Interactive", icon: "🖱️", price: 250000, desc: "Prototype interaktif dengan micro-interaction dan alur transisi nyata untuk keperluan demo investor atau testing pengguna." },
+    { id: 8, title: "UI Redesign & Modernisasi", type: "Revamp", icon: "🔄", price: 350000, desc: "Transformasi tampilan aplikasi lawas Anda menjadi antarmuka standar 2026 yang estetik dan elegan." },
+    { id: 9, title: "Micro-Interaction Motion", type: "Animation", icon: "✨", price: 150000, desc: "Desain transisi halus, hover state, loading indicator, dan motion cues untuk pengalaman pengguna yang menyenangkan." },
+    { id: 10, title: "Custom Design Concept", type: "Idea", icon: "⚙️", price: "Flexible", desc: "Punya ide sistem digital atau aplikasi unik? Kami bantu rancang blueprint UX dan visualnya dari nol." }
   ];
-
-  const getIconStyle = (themeName, isFeatured) => {
-    if (isFeatured) return "bg-white text-purple-600 shadow-md";
-    if (themeName === "slate") return "bg-slate-800 text-white border border-slate-700";
-    
-    const styles = {
-      blue: "bg-blue-50 text-blue-600 border border-blue-100",
-      indigo: "bg-indigo-50 text-indigo-600 border border-indigo-100",
-      sky: "bg-sky-50 text-sky-600 border border-sky-100",
-      brand: "bg-brand-50 text-brand-600 border border-brand-100",
-      emerald: "bg-emerald-50 text-emerald-600 border border-emerald-100",
-      rose: "bg-rose-50 text-rose-600 border border-rose-100",
-      orange: "bg-orange-50 text-orange-600 border border-orange-100",
-      purple: "bg-purple-50 text-purple-600 border border-purple-100"
-    };
-    return styles[themeName] || "bg-slate-50 text-slate-600";
-  };
 
   const formatPrice = (price) => {
     if (price === "Flexible") return "Harga Menyesuaikan";
-    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(price);
+    return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(price);
   };
 
   const handleOpenModal = (service) => {
@@ -56,275 +48,270 @@ export default function JasaUiUxPage() {
     const offerValue = parseInt(formData.offer);
 
     if (offerValue < 75000 && selectedService.price !== "Flexible") {
-      setErrorPrice(true); return;
+      setErrorPrice(true);
+      return;
     }
 
-    const formattedOffer = formatPrice(offerValue);
-    const waText = `Halo tim AETHER CODE! 👋\n\nSaya tertarik memesan jasa *${selectedService.title}*.\n\n👤 *Klien:* ${formData.name}\n📝 *Brief:* ${formData.desc}\n\n💰 *Tawaran:* ${formattedOffer}\n\nMohon bantuannya untuk diskusi lebih lanjut. Terima kasih!`;
-    window.open(`https://wa.me/6281238193238?text=${encodeURIComponent(waText)}`, '_blank');
+    const formattedOffer = selectedService.price === "Flexible" ? "Fleksibel / Sesuai Diskusi" : formatPrice(offerValue);
+    const waText = `Halo tim AETHER NUSANTARA! 👋\n\nSaya tertarik memesan jasa *UI/UX Design*: *${selectedService.title}*.\n\n👤 *Nama/Instansi:* ${formData.name}\n📝 *Deskripsi Kebutuhan:*\n${formData.desc}\n\n💰 *Estimasi Budget:* ${formattedOffer}\n\nMohon info ketersediaan untuk diskusi lebih lanjut. Terima kasih!`;
+    window.open(`https://wa.me/62895428183064?text=${encodeURIComponent(waText)}`, "_blank");
     setIsModalOpen(false);
   };
 
   return (
-    <main className="bg-white min-h-screen font-['Plus_Jakarta_Sans',sans-serif] selection:bg-purple-500 selection:text-white">
+    <main className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen font-sans selection:bg-blue-600 selection:text-white pt-24 pb-24 transition-colors duration-300">
+      {/* Ambient background glows */}
+      <div className="fixed inset-0 tech-grid opacity-15 pointer-events-none z-0" />
+      <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-blue-600/10 blur-[130px] rounded-full pointer-events-none z-0" />
 
-      {/* 1. BACKGROUND GRID KOTAK-KOTAK (BLUEPRINT) */}
-      <div className="fixed inset-0 z-0 pointer-events-none" 
-           style={{ 
-             backgroundImage: 'linear-gradient(to right, #cbd5e1 1px, transparent 1px), linear-gradient(to bottom, #cbd5e1 1px, transparent 1px)', 
-             backgroundSize: '60px 60px',
-             opacity: 0.3
-           }}>
-           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/80 to-white"></div>
+      {/* Breadcrumb Navigation */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-6">
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Beranda</Link>
+          <span>/</span>
+          <Link href="/jasa" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Layanan</Link>
+          <span>/</span>
+          <span className="text-blue-600 dark:text-blue-400 font-bold">UI/UX Design</span>
+        </div>
       </div>
 
-      {/* AMBIENT GLOW PURPLE DI TENGAH */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-[600px] bg-purple-500/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+      {/* 1. HERO SECTION - Instant Animated Entrance */}
+      <section className="relative z-10 pt-10 pb-16 px-6 lg:px-12 max-w-7xl mx-auto text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-widest mb-6"
+        >
+          <Palette className="w-4 h-4" />
+          Katalog Desain Produk & UI/UX
+        </motion.div>
 
+        <motion.h1
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 dark:text-white uppercase italic tracking-tight leading-[1.05] mb-6"
+        >
+          PENGALAMAN <br />
+          <span className="text-blue-600 dark:text-blue-400">
+            VISUAL MEMUKAU.
+          </span>
+        </motion.h1>
 
-      {/* 2. HERO SECTION - CREATIVE & BOLD */}
-      <section className="relative pt-40 pb-20 md:pt-52 md:pb-32 overflow-hidden px-6">
-        <div className="max-w-5xl mx-auto text-center relative z-10">
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20, filter: "blur(10px)" }} 
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} 
-            className="inline-flex items-center justify-center gap-3 px-5 py-2 bg-slate-950 border border-slate-800 shadow-xl rounded-none text-[10px] font-black text-white uppercase tracking-[0.3em] mb-10"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
-            </span>
-            Katalog Desain Produk
-          </motion.div>
-          
-          <motion.h1 
-            initial={{ opacity: 0, y: 40, filter: "blur(10px)" }} 
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} 
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} 
-            className="text-5xl md:text-[7rem] lg:text-[8.5rem] font-[900] text-slate-900 tracking-tighter leading-[0.85] mb-10 md:mb-14 uppercase italic"
-          >
-            PENGALAMAN <br /> 
-            <span className="relative inline-block mt-2 md:mt-4">
-              <span className="text-transparent" style={{ WebkitTextStroke: '2px #0f172a' }}>VISUAL</span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-indigo-500 to-fuchsia-500 drop-shadow-sm">
-                 {" "}MEMUKAU.
-              </span>
-              <motion.span 
-                initial={{ scaleX: 0 }} 
-                animate={{ scaleX: 1 }} 
-                transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
-                className="absolute -bottom-2 md:-bottom-4 left-0 w-full h-[4px] md:h-[8px] bg-gradient-to-r from-purple-600 to-fuchsia-500 origin-left"
-              ></motion.span>
-            </span>
-          </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0 }} 
-            animate={{ opacity: 1 }} 
-            transition={{ delay: 0.3 }} 
-            className="text-lg md:text-xl text-slate-500 font-bold leading-relaxed max-w-2xl mx-auto"
-          >
-            Kami merancang antarmuka pixel-perfect yang tidak hanya indah dipandang, namun juga memberikan konversi nyata pada bisnis Anda.
-          </motion.p>
-        </div>
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+          className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10"
+        >
+          Kami merancang antarmuka pixel-perfect berbasis psikologi pengguna di Figma, menghasilkan pengalaman digital yang estetik dan berorientasi pada retensi bisnis Anda.
+        </motion.p>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
+          className="flex flex-wrap items-center justify-center gap-3"
+        >
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
+            <Zap className="w-3.5 h-3.5 text-blue-500" />
+            <span>Figma Auto-Layout & Variables</span>
+          </div>
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#013494] dark:text-blue-400" />
+            <span>Developer-Ready Handoff</span>
+          </div>
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
+            <Layers className="w-3.5 h-3.5 text-cyan-500" />
+            <span>Design System Komprehensif</span>
+          </div>
+        </motion.div>
       </section>
 
-      {/* 3. SERVICES GRID & MEGA CUSTOM BANNER */}
-      <section className="pb-32 px-6 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <motion.div 
-            initial="hidden" animate="visible" variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
-          >
-            {services.map((svc, i) => {
-              const isDark = svc.color === "slate" || svc.isFeatured;
-              const isCustom = svc.id === 10;
+      {/* 2. SERVICES GRID */}
+      <section className="relative z-10 px-6 lg:px-12 max-w-7xl mx-auto py-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((svc) => {
+            const isFeatured = svc.isFeatured;
+            const isCustom = svc.id === 10;
 
-              // ========================================================
-              // RENDER KHUSUS: KARTU CUSTOM PROJECT (MEGA BANNER)
-              // ========================================================
-              if (isCustom) {
-                return (
-                  <motion.div 
-                    key={svc.id}
-                    variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
-                    onClick={() => handleOpenModal(svc)}
-                    className="md:col-span-2 lg:col-span-3 group relative rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 border border-slate-800 bg-slate-950 hover:bg-slate-900 shadow-[0_20px_40px_rgba(0,0,0,0.4)] transition-all duration-500 cursor-pointer overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8 hover:border-purple-500"
-                  >
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_right,rgba(168,85,247,0.15),transparent_50%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-600 via-indigo-500 to-fuchsia-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-700 z-10"></div>
-
-                    <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-8 flex-1">
-                      <div className="w-16 h-16 md:w-20 md:h-20 shrink-0 bg-white/5 border border-white/10 text-purple-400 rounded-[1.5rem] flex items-center justify-center text-4xl shadow-xl group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500">
-                        {svc.icon}
-                      </div>
-                      <div>
-                        <span className="inline-block px-3 py-1 bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[10px] font-black uppercase tracking-widest rounded-full mb-3">
-                          💡 Ide Liar?
-                        </span>
-                        <h3 className="text-3xl md:text-4xl font-[900] text-white tracking-tight mb-2 group-hover:text-purple-400 transition-colors">
-                          {svc.title}
-                        </h3>
-                        <p className="text-sm md:text-base font-medium text-slate-400 leading-relaxed max-w-xl">
-                          {svc.desc}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="relative z-10 shrink-0 w-full md:w-auto flex flex-col items-start md:items-end border-t border-slate-800 md:border-t-0 pt-6 md:pt-0">
-                      <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Estimasi Budget</p>
-                      <p className="text-2xl md:text-3xl font-black text-white mb-4">Flexible</p>
-                      <button className="w-full md:w-auto px-8 py-4 bg-purple-600 text-white font-bold rounded-xl flex items-center justify-center gap-3 group-hover:bg-white group-hover:text-slate-900 transition-all shadow-[0_10px_20px_rgba(168,85,247,0.3)]">
-                        Rancang Konsep
-                        <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                      </button>
-                    </div>
-                  </motion.div>
-                );
-              }
-
-              // ========================================================
-              // RENDER REGULER: KARTU BIASA (ID 1-9)
-              // ========================================================
-              const cardBg = isDark ? "bg-slate-950 border-slate-800 shadow-[0_20px_40px_rgba(0,0,0,0.2)]" : "bg-white border-slate-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)]";
-              const textTitle = isDark ? "text-white" : "text-slate-900";
-              const textDesc = isDark ? "text-slate-400" : "text-slate-500";
-              const borderDivider = isDark ? "border-slate-800" : "border-slate-100";
-
+            if (isCustom) {
               return (
-                <motion.div 
+                <div
                   key={svc.id}
-                  variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } }}
                   onClick={() => handleOpenModal(svc)}
-                  className={`group relative flex flex-col h-full rounded-[2rem] p-8 border hover:-translate-y-2 transition-all duration-300 cursor-pointer overflow-hidden ${cardBg}`}
+                  className="md:col-span-2 lg:col-span-3 rounded-3xl bg-white dark:bg-slate-900/60 border border-blue-500/30 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 hover:border-blue-500 cursor-pointer transition-all duration-300 shadow-xl"
                 >
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-indigo-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></div>
-
-                  <div className="flex justify-between items-start mb-8">
-                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl transition-transform duration-300 group-hover:scale-110 ${getIconStyle(svc.theme, isDark)}`}>
+                  <div className="flex items-start md:items-center gap-5">
+                    <div className="w-16 h-16 rounded-2xl bg-blue-600/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center text-3xl shrink-0">
                       {svc.icon}
                     </div>
-                    <span className={`text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full ${isDark ? 'bg-white/10 text-white' : 'bg-slate-50 text-slate-500 border border-slate-100'}`}>
-                      {svc.isFeatured ? "👑 Premium" : svc.type}
+                    <div>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-500/20">
+                        Konsep Eksklusif
+                      </span>
+                      <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2">
+                        {svc.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl mt-1 leading-relaxed">
+                        {svc.desc}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="shrink-0 flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-3 w-full md:w-auto border-t md:border-t-0 border-slate-200 dark:border-slate-800 pt-4 md:pt-0">
+                    <span className="text-2xl font-black text-slate-900 dark:text-white">Fleksibel</span>
+                    <button className="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-blue-500/20">
+                      Diskusikan Desain
+                    </button>
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <div
+                key={svc.id}
+                onClick={() => handleOpenModal(svc)}
+                className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between border cursor-pointer transition-all duration-300 group shadow-sm hover:shadow-xl hover:-translate-y-1 ${
+                  isFeatured
+                    ? "bg-white dark:bg-slate-900/80 border-blue-500/40 hover:border-blue-500 shadow-blue-500/5"
+                    : "bg-white dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">
+                      {svc.icon}
+                    </div>
+                    <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${
+                      isFeatured ? "bg-blue-50 dark:bg-blue-500/20 text-blue-600 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                    }`}>
+                      {svc.type}
                     </span>
                   </div>
 
-                  <div className="flex-1">
-                    <h3 className={`text-2xl font-[900] tracking-tight mb-3 group-hover:text-purple-600 transition-colors ${textTitle}`}>
-                      {svc.title}
-                    </h3>
-                    <p className={`text-sm font-medium leading-relaxed ${textDesc}`}>
-                      {svc.desc}
-                    </p>
-                  </div>
+                  <h3 className="text-xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    {svc.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                    {svc.desc}
+                  </p>
+                </div>
 
-                  <div className={`mt-8 pt-6 border-t flex items-end justify-between ${borderDivider}`}>
-                    <div>
-                      <p className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Estimasi Harga</p>
-                      <p className={`text-lg font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                        {formatPrice(svc.price)}
-                      </p>
-                    </div>
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isDark ? 'bg-white/10 text-white group-hover:bg-purple-600' : 'bg-slate-50 text-slate-400 group-hover:bg-purple-500 group-hover:text-white'}`}>
-                      <svg className="w-5 h-5 -rotate-45 group-hover:rotate-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                    </div>
+                <div className="pt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
+                  <div>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                      Estimasi Mulai
+                    </span>
+                    <span className="text-lg font-black text-slate-900 dark:text-white">
+                      {formatPrice(svc.price)}
+                    </span>
                   </div>
-                </motion.div>
-              );
-            })}
-
-          </motion.div>
+                  <span className="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Order
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* 4. MODAL POPUP - CYBERPUNK THEME */}
+      {/* 3. ORDER / INQUIRY MODAL */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 z-[300] flex items-center justify-center px-4">
-            <motion.div 
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setIsModalOpen(false)}
-              className="absolute inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"
+          <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsModalOpen(false)}
+              className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
             />
-            
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 20 }} transition={{ duration: 0.3 }}
-              className="relative w-full max-w-lg bg-white rounded-[2.5rem] p-6 md:p-8 shadow-2xl border border-slate-200 z-10 flex flex-col max-h-[90vh] overflow-hidden"
-            >
-              <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-purple-600 to-indigo-500"></div>
 
-              <div className="flex justify-between items-center mb-6 pb-6 border-b border-slate-100 shrink-0">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto text-slate-900 dark:text-slate-100"
+            >
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-6">
                 <div>
-                  <span className="inline-block px-3 py-1 bg-purple-50 text-purple-600 text-[9px] font-black uppercase tracking-widest rounded-full mb-3">
-                    Formulir Desain
-                  </span>
-                  <h3 className="text-3xl font-[900] text-slate-900 tracking-tight leading-none uppercase italic">Project <span className="text-transparent" style={{ WebkitTextStroke: '1px #0f172a' }}>Brief.</span></h3>
+                  <h3 className="text-xl font-black">Formulir Pesanan UI/UX</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Target: <span className="text-blue-600 dark:text-blue-400 font-bold">{selectedService.title}</span></p>
                 </div>
-                <button onClick={() => setIsModalOpen(false)} className="w-10 h-10 bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-red-500 rounded-full flex items-center justify-center transition-colors">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                <button
+                  onClick={() => setIsModalOpen(false)}
+                  className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center"
+                >
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
-                <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl mb-6 flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Target Desain</p>
-                    <p className="font-black text-slate-900">{selectedService.title}</p>
-                  </div>
-                  <div className="text-3xl">{selectedService.icon}</div>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Nama Klien / Instansi <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Contoh: Sarah / Studio Kreatif"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-blue-500 transition-colors"
+                  />
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div>
-                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Nama / Instansi <span className="text-red-500">*</span></label>
-                    <input type="text" required placeholder="Masukkan nama Anda..." 
-                      value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="w-full px-5 py-4 bg-white border-2 border-slate-200 rounded-2xl text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all"
-                    />
-                  </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Deskripsi Kebutuhan Desain <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                    required
+                    rows="3"
+                    placeholder="Sebutkan platform (Mobile/Web), jumlah layar, dan referensi visual yang disukai..."
+                    value={formData.desc}
+                    onChange={(e) => setFormData({ ...formData, desc: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                  />
+                </div>
 
-                  <div>
-                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Deskripsi Kebutuhan <span className="text-red-500">*</span></label>
-                    <textarea required rows="3" placeholder="Sebutkan referensi visual atau aplikasi yang Anda suka..." 
-                      value={formData.desc} onChange={(e) => setFormData({...formData, desc: e.target.value})}
-                      className="w-full px-5 py-4 bg-white border-2 border-slate-200 rounded-2xl text-sm font-bold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all resize-none"
-                    ></textarea>
-                  </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                    Tawaran / Estimasi Anggaran (Rp) <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    required
+                    min="75000"
+                    placeholder="Minimal Rp 75.000"
+                    value={formData.offer}
+                    onChange={(e) => setFormData({ ...formData, offer: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-blue-500 transition-colors"
+                  />
+                  {errorPrice && (
+                    <p className="text-xs text-red-500 mt-1">Penawaran minimal adalah Rp 75.000</p>
+                  )}
+                </div>
 
-                  <div>
-                    <label className="block text-[10px] font-black text-purple-600 uppercase tracking-widest mb-2 ml-1">Budget Allocation (Rp) <span className="text-red-500">*</span></label>
-                    <div className="relative">
-                      <span className="absolute left-5 top-1/2 -translate-y-1/2 font-black text-slate-400">Rp</span>
-                      <input type="number" required min="75000" placeholder="Minimal 75000"
-                        value={formData.offer} onChange={(e) => setFormData({...formData, offer: e.target.value})}
-                        className={`w-full pl-14 pr-5 py-4 bg-slate-50 border-2 rounded-2xl text-lg font-black text-slate-900 focus:outline-none transition-all
-                          ${errorPrice ? 'border-red-500 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' : 'border-slate-200 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 hover:border-slate-300'}
-                        `}
-                      />
-                    </div>
-                    {errorPrice && <p className="text-xs font-bold text-red-500 mt-2 ml-1">Maaf, penawaran minimal adalah Rp 75.000</p>}
-                  </div>
-
-                  <div className="pt-2 pb-1">
-                    <button type="submit" className="w-full py-5 bg-slate-950 text-white text-xs font-black uppercase tracking-widest rounded-2xl hover:bg-purple-600 hover:shadow-[0_20px_40px_rgba(168,85,247,0.3)] hover:-translate-y-1 transition-all duration-300 flex justify-center items-center gap-2 group">
-                      Kirim Data ke WhatsApp
-                      <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                    </button>
-                  </div>
-                </form>
-              </div>
-
+                <div className="pt-4">
+                  <button
+                    type="submit"
+                    className="w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 active:scale-95 transition-all"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>Hubungi</span>
+                  </button>
+                </div>
+              </form>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
-
-      <style dangerouslySetInnerHTML={{__html: `
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-      `}} />
     </main>
   );
 }

@@ -1,19 +1,28 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SplashScreen from "@/components/SplashScreen";
+import { ThemeProvider } from "@/context/ThemeContext";
 import "./globals.css";
-import { Plus_Jakarta_Sans } from 'next/font/google';
-
-const jakarta = Plus_Jakarta_Sans({ 
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-});
 
 export const metadata = {
+  metadataBase: new URL('https://aethernusantara.web.id'),
   title: {
     default: "AETHER NUSANTARA | Beyond Code, Beyond Creation",
     template: "%s | AETHER NUSANTARA"
   },
-  description: "Ekosistem Inovasi Digital. Kami meramu baris kode menjadi mahakarya visual. Spesialis Web Dev, UI/UX Design, dan Video Production.",
+  description: "Creative Tech Studio & Digital Innovation Agency di Indonesia. Menghadirkan solusi Web Development, Mobile App iOS & Android, UI/UX Design, Jastip Pembelian Laptop 50+ Titik QC, dan Service HP Android bergaransi.",
+  keywords: [
+    "Aether Nusantara",
+    "Jasa Website Malang",
+    "Jasa Aplikasi Mobile iOS Android",
+    "Jastip Laptop Malang",
+    "Jastip Laptop Coding Desain",
+    "Service HP Android Malang",
+    "Ganti LCD HP Malang",
+    "Ganti Baterai HP Malang",
+    "Web Development Indonesia",
+    "UI/UX Design Studio"
+  ],
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",
@@ -21,8 +30,8 @@ export const metadata = {
   },
   openGraph: {
     title: "AETHER NUSANTARA | Beyond Code, Beyond Creation",
-    description: "Dimana logika bertemu dengan estetika. Bangun visi digital Anda bersama kami.",
-    url: "http://aethernusantara.web.id/",
+    description: "Ekosistem Inovasi Digital. Solusi Web Dev, Mobile App, UI/UX Design, Jastip Laptop 50+ Titik QC, dan Service HP Android.",
+    url: "https://aethernusantara.web.id/",
     siteName: "AETHER NUSANTARA",
     images: [{ url: "/logo.png", width: 800, height: 800 }],
     locale: "id_ID",
@@ -37,27 +46,29 @@ export default function RootLayout({ children }) {
     "name": "Aether Nusantara",
     "url": "https://aethernusantara.web.id",
     "logo": "https://aethernusantara.web.id/logo.png",
-    "description": "Ekosistem Inovasi Digital. Kami meramu baris kode menjadi mahakarya visual. Spesialis Web Dev, UI/UX Design, dan Video Production.",
-    "founder": {
-      "@type": "Person",
-      "name": "Abdul Kader",
-      "jobTitle": "Fullstack Dev & Arsitek Utama (Owner)"
-    },
+    "email": "aethernusantara@gmail.com",
+    "telephone": "+62895428183064",
+    "description": "Ekosistem Inovasi Digital & Creative Tech Studio di Indonesia. Spesialis Web Development, Mobile App Development, UI/UX Design, Jastip Laptop QC, dan Service HP Android.",
     "founder": [
       {
         "@type": "Person",
+        "name": "Abdul Kader",
+        "jobTitle": "Fullstack Dev & Arsitek Utama"
+      },
+      {
+        "@type": "Person",
         "name": "Ezequiel A.",
-        "jobTitle": "Junior Dev (Owner)"
+        "jobTitle": "Mobile App & Frontend Developer"
       },
       {
         "@type": "Person",
         "name": "Rio Andhika",
-        "jobTitle": "UI/UX & Frontend (Owner)"
+        "jobTitle": "UI/UX & Product Designer"
       },
       {
         "@type": "Person",
         "name": "Viktorinus D.",
-        "jobTitle": "Marketing & Admin (Owner)"
+        "jobTitle": "Hardware & QC Specialist"
       }
     ],
     "makesOffer": [
@@ -66,7 +77,15 @@ export default function RootLayout({ children }) {
         "itemOffered": {
           "@type": "Service",
           "name": "Web Development",
-          "description": "Undangan Digital, Landing Page, Web Portfolio, Company Profile, Web Katalog, Blog & Artikel, E-Commerce, Sistem Reservasi, Web App Dashboard"
+          "description": "Landing Page, Web Portfolio, Company Profile, Web Katalog, E-Commerce, Dashboard Web App Next.js"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobile App Development",
+          "description": "Aplikasi Native iOS & Android, Cross-platform React Native & Flutter, API Sync"
         }
       },
       {
@@ -74,32 +93,49 @@ export default function RootLayout({ children }) {
         "itemOffered": {
           "@type": "Service",
           "name": "UI/UX Design",
-          "description": "Jasa Desain UI/UX & Interaksi Modern"
+          "description": "Mobile App UI, Web Dashboard UI, Clickable Figma Prototype & Design System"
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Video Production",
-          "description": "Jasa Video Production & Editing Cinematic"
+          "name": "Jastip Pembelian Laptop & QC Inspection",
+          "description": "Jasa Titip Pembelian, Pengecekan 50+ Titik QC, Hunting Laptop Coding, Desain, & Gaming"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Service HP Android Bergaransi",
+          "description": "Ganti LCD Original/OLED, Ganti Baterai Health 100%, Ganti Modul Kamera, Port Cas & Mesin"
         }
       }
     ]
   };
 
   return (
-    <html lang="id" className="scroll-smooth">
+    <html lang="id" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap"
+          rel="stylesheet"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${jakarta.className} antialiased bg-white`}>
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+      <body className="antialiased bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-300">
+        <ThemeProvider>
+          <SplashScreen />
+          <Navbar />
+          <div className="flex-1 w-full">{children}</div>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
