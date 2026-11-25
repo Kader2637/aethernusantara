@@ -174,8 +174,8 @@ function TypewriterServices() {
   }, [currentText, isDeleting, currentWordIndex]);
 
   return (
-    <span className="inline-flex items-center text-[#013494] dark:text-blue-400 font-black">
-      <span>{currentText}</span>
+    <span className="inline-flex items-center text-[#013494] dark:text-blue-400 font-black min-h-[1.25em]">
+      <span>{currentText || "\u00A0"}</span>
       <span
         className={`inline-block w-[3px] h-[0.9em] ml-1.5 bg-[#013494] dark:bg-blue-400 rounded-sm ${
           blink ? "opacity-100" : "opacity-0"
@@ -235,9 +235,13 @@ export default function Home() {
       const floatZ = 45 + Math.sin(t * 0.025) * 16;
       const floatRotateZ = Math.sin(t * 0.03) * 2;
 
-      // 3D tilts based on mouse position
-      const tiltX = mouse.y * -22;
-      const tiltY = mouse.x * 24;
+      // Procedural gyroscopic wave for automatic 3D hovering & tilting on mobile/touch screens
+      const autoTiltX = Math.sin(t * 0.02) * 5;
+      const autoTiltY = Math.cos(t * 0.025) * 6;
+
+      // 3D tilts based on mouse position + auto tilt
+      const tiltX = (mouse.y * -22) + autoTiltX;
+      const tiltY = (mouse.x * 24) + autoTiltY;
 
       // Apply 3D matrix transform to main rocket group
       if (rocketGroupRef.current) {
@@ -417,7 +421,7 @@ export default function Home() {
       {/* 1. HERO SECTION - Modern 2026 Light Theme with High-End 3D Interactive Rocket */}
       <section
         id="hero-container"
-        className="relative flex flex-col justify-center items-center min-h-[92vh] pt-12 pb-20 px-6 sm:px-8 lg:px-12 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-900 dark:text-slate-100 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300"
+        className="relative flex flex-col justify-center items-center min-h-[85vh] sm:min-h-[92vh] pt-6 sm:pt-12 pb-14 sm:pb-20 px-4 sm:px-8 lg:px-12 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-900 dark:text-slate-100 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300"
       >
         {/* Subtle Tech Grids & Ambient Lights for Light Theme */}
         <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(#334155_1.2px,transparent_1.2px)] [background-size:28px_28px] opacity-70 dark:opacity-30 pointer-events-none -z-0" />
@@ -453,11 +457,11 @@ export default function Home() {
             </p>
 
             {/* Dual Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+            <div className="grid grid-cols-2 gap-3 w-full sm:flex sm:items-center sm:w-auto">
               {/* Button 1: Dark Pill */}
               <Link
                 href="/portfolio"
-                className="px-6 py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95 shadow-md"
+                className="px-4 sm:px-6 py-3 sm:py-3.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 font-bold text-xs flex items-center justify-center gap-1.5 sm:gap-2 transition-all active:scale-95 shadow-md"
               >
                 <Briefcase className="w-4 h-4 text-slate-300 dark:text-slate-700" />
                 <span>Lihat Portfolio</span>
@@ -468,17 +472,17 @@ export default function Home() {
                 href="https://wa.me/62895428183064"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#013494] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-[#013494]/30 transition-all active:scale-95 group"
+                className="inline-flex items-center justify-center gap-2 sm:gap-3 pl-4 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full bg-[#013494] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-[#013494]/30 transition-all active:scale-95 group"
               >
                 <span>Hubungi</span>
-                <div className="w-8 h-8 rounded-full bg-white text-[#013494] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                  <ArrowRight className="w-4 h-4" />
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#013494] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
               </a>
             </div>
 
             {/* Micro Trust Indicators */}
-            <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 w-full flex flex-wrap items-center gap-6 text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-6 sm:mt-10 pt-4 sm:pt-6 border-t border-slate-200 dark:border-slate-800 w-full flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 text-xs text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#013494] dark:text-blue-400" />
                 <span>Konsultasi & Garansi Resmi</span>
@@ -495,18 +499,18 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.84, rotate: -4 }}
             animate={splashFinished ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.84, rotate: -4 }}
             transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full lg:w-1/2 flex items-center justify-center relative min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] perspective-1200"
+            className="w-full lg:w-1/2 flex items-center justify-center relative min-h-[300px] sm:min-h-[440px] lg:min-h-[580px] perspective-1200 my-2 sm:my-0"
           >
             {/* Particle Canvas */}
             <SmokeEffect rocketRef={rocketRef} />
             
             {/* Ambient Radial Soft Glow using Primary #013494 */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[480px] aspect-square rounded-full bg-[#013494]/15 dark:bg-[#013494]/20 blur-[110px] -z-10 animate-pulse pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[480px] aspect-square rounded-full bg-[#013494]/15 dark:bg-[#013494]/20 blur-[110px] -z-10 animate-pulse pointer-events-none" />
 
             {/* Ground Plane Depth Shadow */}
             <div
               ref={shadowRef}
-              className="absolute bottom-6 left-1/2 -translate-x-1/2 w-64 sm:w-80 h-14 bg-slate-900/25 dark:bg-black/65 rounded-full blur-2xl pointer-events-none"
+              className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 w-48 sm:w-80 h-10 sm:h-14 bg-slate-900/25 dark:bg-black/65 rounded-full blur-2xl pointer-events-none"
               style={{ transformStyle: "preserve-3d" }}
             />
 
@@ -516,11 +520,11 @@ export default function Home() {
               initial={{ opacity: 0, y: -20, scale: 0.9 }}
               animate={splashFinished ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -20, scale: 0.9 }}
               transition={{ duration: 0.6, delay: 0.35, ease: "easeOut" }}
-              className="absolute top-6 left-2 sm:left-6 px-4 py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-[#013494]/20 dark:border-slate-800 backdrop-blur-md shadow-xl flex items-center gap-2.5 text-xs font-bold text-slate-800 dark:text-white z-30 transition-transform duration-75 pointer-events-none"
+              className="absolute top-1 left-0 sm:top-6 sm:left-6 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-[#013494]/20 dark:border-slate-800 backdrop-blur-md shadow-xl flex items-center gap-2 text-[10px] sm:text-xs font-bold text-slate-800 dark:text-white z-30 transition-transform duration-75 pointer-events-none"
               style={{ transformStyle: "preserve-3d" }}
             >
-              <div className="w-2 h-2 rounded-full bg-[#013494] dark:bg-blue-400 animate-ping" />
-              <Code2 className="w-4 h-4 text-[#013494] dark:text-blue-400" />
+              <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#013494] dark:bg-blue-400 animate-ping" />
+              <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#013494] dark:text-blue-400" />
               <span>Next.js 16 & Mobile Apps</span>
             </motion.div>
 
@@ -529,10 +533,10 @@ export default function Home() {
               initial={{ opacity: 0, y: 20, scale: 0.9 }}
               animate={splashFinished ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.9 }}
               transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
-              className="absolute bottom-6 right-2 sm:right-6 px-4 py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/80 dark:border-slate-800 backdrop-blur-md shadow-xl flex items-center gap-2.5 text-xs font-bold text-slate-800 dark:text-white z-30 transition-transform duration-75 pointer-events-none"
+              className="absolute bottom-1 right-0 sm:bottom-6 sm:right-6 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/80 dark:border-slate-800 backdrop-blur-md shadow-xl flex items-center gap-2 text-[10px] sm:text-xs font-bold text-slate-800 dark:text-white z-30 transition-transform duration-75 pointer-events-none"
               style={{ transformStyle: "preserve-3d" }}
             >
-              <Wrench className="w-4 h-4 text-[#013494] dark:text-blue-400" />
+              <Wrench className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#013494] dark:text-blue-400" />
               <span>LCD, Baterai & Kamera HP</span>
             </motion.div>
 
@@ -551,7 +555,7 @@ export default function Home() {
             {/* Main 3D Rocket Vessel Group (With Rings Truly Wrapping Around It) */}
             <div
               ref={rocketGroupRef}
-              className="relative w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[480px] aspect-square flex items-center justify-center select-none"
+              className="relative w-full max-w-[260px] sm:max-w-[380px] lg:max-w-[480px] aspect-square flex items-center justify-center select-none"
               style={{ transformStyle: "preserve-3d" }}
             >
               {/* 1. BACK ARC OF 3D ORBITAL GYROSCOPE (Behind the Rocket Fuselage) */}
@@ -747,13 +751,13 @@ export default function Home() {
       </motion.section>
 
       {/* 4. 5 SERVICES GRID: 3 SEJAJAR DI ATAS + 2 DI TENGAH (Scroll Animated) */}
-      <section id="services" className="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+      <section id="services" className="py-14 sm:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6"
+          className="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 sm:mb-16 gap-6"
         >
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#013494]/10 border border-[#013494]/20 text-[#013494] dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
@@ -786,16 +790,16 @@ export default function Home() {
                 viewport={{ once: false, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
                 whileHover={{ y: -6 }}
-                className={`rounded-3xl p-8 flex flex-col justify-between border transition-all duration-300 shadow-sm hover:shadow-xl ${
+                className={`rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between border transition-all duration-300 shadow-sm hover:shadow-xl ${
                   svc.isNew
                     ? "bg-white dark:bg-slate-900/90 border-[#013494]/40 hover:border-[#013494]"
                     : "bg-white dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 hover:border-[#013494]/40 dark:hover:border-slate-700"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 border border-[#013494]/20 dark:border-[#013494]/30 shadow-2xs">
-                      <Icon className="w-6 h-6" />
+                  <div className="flex items-center justify-between mb-5 sm:mb-6">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 border border-[#013494]/20 dark:border-[#013494]/30 shadow-2xs">
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${
                       svc.isNew
@@ -809,7 +813,7 @@ export default function Home() {
                   <span className="text-[10px] font-bold text-[#013494] dark:text-blue-400 uppercase tracking-widest block mb-1">
                     {svc.category}
                   </span>
-                  <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-3 hover:text-[#013494] dark:hover:text-blue-400 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2 sm:mb-3 hover:text-[#013494] dark:hover:text-blue-400 transition-colors">
                     {svc.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
@@ -817,13 +821,13 @@ export default function Home() {
                   </p>
                 </div>
 
-                <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div className="pt-5 sm:pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
                   <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
                     Lihat Paket & Detail
                   </span>
                   <Link
                     href={svc.href}
-                    className="w-10 h-10 rounded-full bg-[#013494] hover:bg-[#012873] text-white flex items-center justify-center shadow-md shadow-[#013494]/25 hover:scale-105 active:scale-95 transition-all"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#013494] hover:bg-[#012873] text-white flex items-center justify-center shadow-md shadow-[#013494]/25 hover:scale-105 active:scale-95 transition-all"
                   >
                     <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -845,16 +849,16 @@ export default function Home() {
                 viewport={{ once: false, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: 0.45 + idx * 0.15 }}
                 whileHover={{ y: -6 }}
-                className={`w-full md:w-[calc((100%-3rem)/3)] rounded-3xl p-8 flex flex-col justify-between border transition-all duration-300 shadow-sm hover:shadow-xl ${
+                className={`w-full md:w-[calc((100%-3rem)/3)] rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between border transition-all duration-300 shadow-sm hover:shadow-xl ${
                   svc.isNew
                     ? "bg-white dark:bg-slate-900/90 border-[#013494]/40 hover:border-[#013494]"
                     : "bg-white dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 hover:border-[#013494]/40 dark:hover:border-slate-700"
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 border border-[#013494]/20 dark:border-[#013494]/30 shadow-2xs">
-                      <Icon className="w-6 h-6" />
+                  <div className="flex items-center justify-between mb-5 sm:mb-6">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 border border-[#013494]/20 dark:border-[#013494]/30 shadow-2xs">
+                      <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#013494] text-white">
                       {svc.tag}
@@ -864,7 +868,7 @@ export default function Home() {
                   <span className="text-[10px] font-bold text-[#013494] dark:text-blue-400 uppercase tracking-widest block mb-1">
                     {svc.category}
                   </span>
-                  <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-3 hover:text-[#013494] dark:hover:text-blue-400 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2 sm:mb-3 hover:text-[#013494] dark:hover:text-blue-400 transition-colors">
                     {svc.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
@@ -872,13 +876,13 @@ export default function Home() {
                   </p>
                 </div>
 
-                <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <div className="pt-5 sm:pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
                   <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
                     Lihat Paket & Detail
                   </span>
                   <Link
                     href={svc.href}
-                    className="w-10 h-10 rounded-full bg-[#013494] hover:bg-[#012873] text-white flex items-center justify-center shadow-md shadow-[#013494]/25 hover:scale-105 active:scale-95 transition-all"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#013494] hover:bg-[#012873] text-white flex items-center justify-center shadow-md shadow-[#013494]/25 hover:scale-105 active:scale-95 transition-all"
                   >
                     <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -890,15 +894,15 @@ export default function Home() {
       </section>
 
       {/* 5. PORTFOLIO SHOWCASE: ULTRA-MODERN 2026 BENTO & DEVICE SHOWCASE */}
-      <section className="py-24 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <section className="py-14 sm:py-24 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/30 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           {/* Section Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.5 }}
-            className="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6"
+            className="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 sm:mb-16 gap-6"
           >
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#013494]/10 border border-[#013494]/20 text-[#013494] dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
@@ -930,18 +934,18 @@ export default function Home() {
             className="rounded-3xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-[#013494]/40 shadow-xl overflow-hidden transition-all duration-300 mb-8 group"
           >
             {/* macOS Browser Mockup Top Chrome */}
-            <div className="px-6 py-3.5 bg-slate-100 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+            <div className="px-4 sm:px-6 py-2.5 sm:py-3.5 bg-slate-100 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 sm:gap-4">
               {/* Traffic Light Dots */}
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
-                <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
-                <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ff5f56]" />
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#ffbd2e]" />
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#27c93f]" />
               </div>
 
               {/* URL Pill Bar */}
-              <div className="px-4 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-400 flex items-center gap-2 max-w-xs truncate shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#013494] dark:bg-blue-400" />
-                <span>https://innovate-os.vercel.app/</span>
+              <div className="px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-mono text-slate-600 dark:text-slate-400 flex items-center gap-1.5 sm:gap-2 max-w-[170px] sm:max-w-xs truncate shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#013494] dark:bg-blue-400 shrink-0" />
+                <span className="truncate">https://innovate-os.vercel.app/</span>
               </div>
 
               {/* Status Badge */}
@@ -952,7 +956,7 @@ export default function Home() {
             </div>
 
             {/* Flagship Body: Asymmetric Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 sm:p-10 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 p-4 sm:p-8 lg:p-10 items-center">
               {/* Left Column: Image Preview with Zoom */}
               <div className="lg:col-span-7 rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-md relative group/img aspect-[16/10]">
                 <img
@@ -960,20 +964,20 @@ export default function Home() {
                   alt={featuredProjects[0].title}
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity flex items-end p-6">
-                  <span className="text-xs text-white font-bold bg-[#013494] px-3.5 py-1.5 rounded-full shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity flex items-end p-4 sm:p-6">
+                  <span className="text-[10px] sm:text-xs text-white font-bold bg-[#013494] px-3 py-1.5 rounded-full shadow-lg">
                     Lihat Pratinjau Langsung
                   </span>
                 </div>
               </div>
 
               {/* Right Column: Details & Tech Telemetry */}
-              <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
+              <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-4 sm:space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#013494]/10 border border-[#013494]/20 text-[#013494] dark:text-blue-400 text-[10px] font-black uppercase tracking-wider mb-3">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#013494]/10 border border-[#013494]/20 text-[#013494] dark:text-blue-400 text-[10px] font-black uppercase tracking-wider mb-2 sm:mb-3">
                     Flagship Innovation 2026
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-3">
+                  <h3 className="text-xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-2 sm:mb-3">
                     {featuredProjects[0].title} — Platform Simulasi Karbon Nasional
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -982,11 +986,11 @@ export default function Home() {
                 </div>
 
                 {/* Tech Chips */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {["Next.js 16", "Tailwind CSS 4", "Vercel Edge", "Carbon AI Engine"].map((tech, i) => (
                     <span
                       key={i}
-                      className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-[11px] font-bold text-slate-700 dark:text-slate-300 shadow-2xs"
+                      className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-[10px] sm:text-[11px] font-bold text-slate-700 dark:text-slate-300 shadow-2xs"
                     >
                       {tech}
                     </span>
@@ -994,35 +998,35 @@ export default function Home() {
                 </div>
 
                 {/* Realtime Performance Box */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-3 text-center">
+                <div className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-2 sm:gap-3 text-center">
                   <div>
-                    <span className="text-lg font-black text-[#013494] dark:text-blue-400 block">99.8%</span>
-                    <span className="text-[10px] text-slate-500 font-bold uppercase">Lighthouse</span>
+                    <span className="text-base sm:text-lg font-black text-[#013494] dark:text-blue-400 block">99.8%</span>
+                    <span className="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">Lighthouse</span>
                   </div>
                   <div className="border-x border-slate-200 dark:border-slate-800">
-                    <span className="text-lg font-black text-[#013494] dark:text-blue-400 block">&lt; 0.8s</span>
-                    <span className="text-[10px] text-slate-500 font-bold uppercase">Speed Index</span>
+                    <span className="text-base sm:text-lg font-black text-[#013494] dark:text-blue-400 block">&lt; 0.8s</span>
+                    <span className="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">Speed Index</span>
                   </div>
                   <div>
-                    <span className="text-lg font-black text-slate-900 dark:text-white block">100%</span>
-                    <span className="text-[10px] text-slate-500 font-bold uppercase">PWA Ready</span>
+                    <span className="text-base sm:text-lg font-black text-slate-900 dark:text-white block">100%</span>
+                    <span className="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">PWA Ready</span>
                   </div>
                 </div>
 
                 {/* Direct Action Buttons */}
-                <div className="flex items-center gap-3 pt-2">
+                <div className="flex items-center gap-3 pt-1 sm:pt-2">
                   <a
                     href={featuredProjects[0].link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-3 px-5 rounded-xl bg-[#013494] hover:bg-[#012873] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#013494]/25 transition-all active:scale-95"
+                    className="flex-1 py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl bg-[#013494] hover:bg-[#012873] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#013494]/25 transition-all active:scale-95"
                   >
                     <span>Buka Live Demo</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                   <Link
                     href="/portfolio"
-                    className="py-3 px-5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs uppercase tracking-wider transition-all"
+                    className="py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold text-xs uppercase tracking-wider transition-all"
                   >
                     Studi Kasus
                   </Link>
@@ -1067,8 +1071,8 @@ export default function Home() {
                   </div>
 
                   {/* Info */}
-                  <div className="p-6">
-                    <h3 className="text-xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-[#013494] dark:group-hover:text-blue-400 transition-colors">
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-[#013494] dark:group-hover:text-blue-400 transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4 line-clamp-2">
@@ -1078,7 +1082,7 @@ export default function Home() {
                 </div>
 
                 {/* Footer Action */}
-                <div className="p-6 pt-0">
+                <div className="p-5 sm:p-6 pt-0">
                   <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
                     <a
                       href={item.link}
@@ -1104,13 +1108,13 @@ export default function Home() {
       </section>
 
       {/* 6. WHY CHOOSE US (Scroll Animated) */}
-      <section className="py-24 px-6 lg:px-12 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800">
+      <section className="py-14 sm:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-2xl mx-auto mb-16"
+          className="text-center max-w-2xl mx-auto mb-10 sm:mb-16"
         >
           <span className="text-[10px] font-black uppercase tracking-widest text-[#013494] dark:text-blue-400 bg-[#013494]/10 dark:bg-[#013494]/20 px-3.5 py-1.5 rounded-full border border-[#013494]/20 dark:border-[#013494]/30">
             Nilai Keunggulan
@@ -1123,7 +1127,7 @@ export default function Home() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {[
             {
               icon: Zap,
@@ -1150,12 +1154,12 @@ export default function Home() {
                 viewport={{ once: false, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
                 whileHover={{ y: -6 }}
-                className="p-8 rounded-3xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#013494]/40 dark:hover:border-slate-700 transition-colors"
+                className="p-5 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#013494]/40 dark:hover:border-slate-700 transition-colors"
               >
-                <div className="w-12 h-12 rounded-2xl bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 flex items-center justify-center mb-6">
-                  <Icon className="w-6 h-6" />
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 flex items-center justify-center mb-5 sm:mb-6">
+                  <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <h3 className="text-xl font-black text-slate-900 dark:text-white mb-3">{item.title}</h3>
+                <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-2 sm:mb-3">{item.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                   {item.desc}
                 </p>
@@ -1166,41 +1170,41 @@ export default function Home() {
       </section>
 
       {/* 7. HIGH-CONVERTING CTA BANNER (Scroll Animated) */}
-      <section className="py-20 px-6 lg:px-12 max-w-7xl mx-auto">
+      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 30 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.6 }}
-          className="rounded-3xl bg-slate-900 text-white p-10 sm:p-16 text-center relative overflow-hidden shadow-2xl border border-slate-800"
+          className="rounded-3xl bg-slate-900 text-white p-6 sm:p-12 lg:p-16 text-center relative overflow-hidden shadow-2xl border border-slate-800"
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#013494]/30 border border-[#013494]/40 text-blue-300 text-[10px] font-black uppercase tracking-widest mb-6">
             <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
             Mulai Transformasi Digital Anda
           </div>
 
-          <h2 className="text-3xl sm:text-6xl font-black text-white uppercase italic tracking-tight mb-6">
+          <h2 className="text-2xl sm:text-5xl lg:text-6xl font-black text-white uppercase italic tracking-tight mb-4 sm:mb-6">
             SIAP MEMBANGUN <br />
             PROYEK IMPIAN ANDA?
           </h2>
 
-          <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-slate-400 text-xs sm:text-base max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
             Konsultasikan ide Anda bersama tim AETHER NUSANTARA hari ini. Dapatkan solusi terbaik dan penawaran transparan sesuai skala anggaran Anda.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
             <a
               href="https://wa.me/62895428183064"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#013494] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-[#013494]/35 transition-all active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#013494] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-[#013494]/35 transition-all active:scale-95"
             >
               <Send className="w-4 h-4 rotate-45" />
               <span>Hubungi</span>
             </a>
             <Link
               href="/contact"
-              className="px-8 py-4 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-black text-xs uppercase tracking-widest transition-all active:scale-95"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-black text-xs uppercase tracking-widest transition-all active:scale-95 text-center"
             >
               Isi Formulir Brief
             </Link>

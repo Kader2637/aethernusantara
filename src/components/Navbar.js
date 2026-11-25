@@ -159,28 +159,28 @@ export default function Navbar() {
 
         {/* 2. MAIN NAVBAR: FIXED CONTAINER */}
         <div className="w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800 shadow-sm transition-colors duration-300">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 py-3 flex items-center justify-between">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-2.5 sm:py-3 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#001f54] p-[1.5px] transition-transform duration-300 group-hover:scale-105 shadow-md shadow-[#001f54]/20">
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
+          <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#001f54] p-[1.5px] transition-transform duration-300 group-hover:scale-105 shadow-md shadow-[#001f54]/20 shrink-0">
             <div className="w-full h-full bg-white dark:bg-slate-950 rounded-[10px] flex items-center justify-center overflow-hidden">
               <img
                 src="/logo.png"
                 alt="AETHER NUSANTARA"
-                className="w-7 h-7 object-contain drop-shadow"
+                className="w-6 h-6 sm:w-7 sm:h-7 object-contain drop-shadow"
               />
             </div>
           </div>
           <div className="flex flex-col">
-            <div className="flex items-center gap-1.5 leading-none">
-              <span className="text-base font-black tracking-wider text-slate-900 dark:text-white uppercase font-sans">
+            <div className="flex items-center gap-1 leading-none">
+              <span className="text-sm sm:text-base font-black tracking-wider text-slate-900 dark:text-white uppercase font-sans">
                 AETHER
               </span>
-              <span className="text-base font-black tracking-wider text-[#001f54] dark:text-blue-400 uppercase">
+              <span className="text-sm sm:text-base font-black tracking-wider text-[#001f54] dark:text-blue-400 uppercase">
                 NUSANTARA
               </span>
             </div>
-            <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400 tracking-[0.2em] uppercase mt-1">
+            <span className="hidden sm:block text-[9px] font-bold text-slate-500 dark:text-slate-400 tracking-[0.2em] uppercase mt-1">
               Creative Tech Studio
             </span>
           </div>
@@ -320,13 +320,40 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* Right CTA Button (Deep Navy #001f54) */}
-        <div className="flex items-center gap-3">
+        {/* Right CTA Button & Mobile Actions */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Mobile Theme Toggle */}
+          {mounted && (
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle Theme"
+              className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 active:scale-95 transition-all shadow-2xs"
+            >
+              {theme === "dark" ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-slate-600" />
+              )}
+            </button>
+          )}
+
+          {/* Mobile WhatsApp Quick Action */}
           <a
             href="https://wa.me/62895428183064"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-[#001f54] hover:bg-[#001438] text-white text-xs font-black uppercase tracking-wider shadow-md shadow-[#001f54]/30 transition-all duration-200 active:scale-95 group"
+            className="sm:hidden w-8 h-8 rounded-xl bg-[#001f54] text-white flex items-center justify-center shadow-md shadow-[#001f54]/30 active:scale-95 transition-all"
+            aria-label="Hubungi WhatsApp"
+          >
+            <Send className="w-3.5 h-3.5 rotate-45" />
+          </a>
+
+          {/* Desktop Right CTA Button (Deep Navy #001f54) */}
+          <a
+            href="https://wa.me/62895428183064"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-[#001f54] hover:bg-[#001438] text-white text-xs font-black uppercase tracking-wider shadow-md shadow-[#001f54]/30 transition-all duration-200 active:scale-95 group"
           >
             <span>Hubungi</span>
             <div className="w-7 h-7 rounded-full bg-white text-[#001f54] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
@@ -337,10 +364,10 @@ export default function Navbar() {
           {/* Mobile Menu Hamburger */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200"
+            className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 active:scale-95 transition-transform"
             aria-label="Menu"
           >
-            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {isMobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
           </button>
         </div>
       </div>
@@ -363,27 +390,42 @@ export default function Navbar() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between overflow-y-auto shadow-2xl text-slate-900 dark:text-slate-100"
+              className="absolute right-0 top-0 bottom-0 w-full max-w-[320px] sm:max-w-sm bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto shadow-2xl text-slate-900 dark:text-slate-100"
             >
-              <div className="space-y-6 pt-6">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-                  <div className="flex items-center gap-2">
-                    <img src="/logo.png" alt="Logo" className="w-7 h-7 object-contain" />
-                    <span className="font-black text-sm uppercase">AETHER NUSANTARA</span>
+              <div className="space-y-5 pt-2">
+                <div className="flex items-center justify-between pb-3.5 border-b border-slate-200 dark:border-slate-800">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-7 h-7 rounded-lg bg-[#001f54] p-[1px] flex items-center justify-center">
+                      <div className="w-full h-full bg-white dark:bg-slate-950 rounded-[7px] flex items-center justify-center overflow-hidden">
+                        <img src="/logo.png" alt="Logo" className="w-5 h-5 object-contain" />
+                      </div>
+                    </div>
+                    <span className="font-black text-xs sm:text-sm uppercase tracking-wider">AETHER NUSANTARA</span>
                   </div>
-                  <button
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-900 flex items-center justify-center"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {mounted && (
+                      <button
+                        onClick={toggleTheme}
+                        aria-label="Toggle Theme"
+                        className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-700 dark:text-slate-200"
+                      >
+                        {theme === "dark" ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-slate-600" />}
+                      </button>
+                    )}
+                    <button
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 flex items-center justify-center text-slate-700 dark:text-slate-200"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Mobile Nav Links */}
                 <div className="flex flex-col space-y-1">
                   {[
                     { name: "Beranda", href: "/" },
-                    { name: "Portofolio", href: "/portfolio" },
+                    { name: "Portfolio", href: "/portfolio" },
                     { name: "Tentang Kami", href: "/about" },
                     { name: "Kontak", href: "/contact" }
                   ].map((item, idx) => {
@@ -393,13 +435,14 @@ export default function Navbar() {
                         key={idx}
                         href={item.href}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className={`px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors ${
+                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors ${
                           active
                             ? "bg-[#001f54] text-white shadow-md shadow-[#001f54]/30"
                             : "hover:bg-slate-100 dark:hover:bg-slate-900 text-slate-700 dark:text-slate-300"
                         }`}
                       >
-                        {item.name}
+                        <span>{item.name}</span>
+                        {active && <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />}
                       </Link>
                     );
                   })}
@@ -407,16 +450,16 @@ export default function Navbar() {
 
                 {/* Mobile Services List */}
                 <div className="pt-2">
-                  <div className="flex items-center justify-between px-2 mb-3">
+                  <div className="flex items-center justify-between px-1 mb-2.5">
                     <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">
-                      Layanan Kami
+                      5 Pilar Layanan
                     </span>
                     <Link
                       href="/jasa"
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="text-xs font-bold text-[#001f54] dark:text-blue-400"
                     >
-                      Semua Jasa
+                      Semua Jasa →
                     </Link>
                   </div>
 
@@ -429,25 +472,25 @@ export default function Navbar() {
                           key={idx}
                           href={item.href}
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${
+                          className={`flex items-center gap-2.5 p-2.5 rounded-xl border transition-all ${
                             active
                               ? "bg-[#001f54]/10 dark:bg-slate-900 border-[#001f54]/40 text-[#001f54] dark:text-blue-400 font-bold"
                               : "bg-slate-50 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900"
                           }`}
                         >
-                          <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-slate-200 dark:bg-slate-800 text-[#001f54] dark:text-blue-400">
-                            <Icon className="w-4 h-4" />
+                          <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-white dark:bg-slate-800 text-[#001f54] dark:text-blue-400 border border-slate-200 dark:border-slate-700">
+                            <Icon className="w-3.5 h-3.5" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <p className="text-xs font-bold leading-tight">{item.name}</p>
+                              <p className="text-xs font-bold leading-tight truncate text-slate-900 dark:text-white">{item.name}</p>
                               {item.isNew && (
-                                <span className="text-[8px] bg-blue-600 text-white px-1.5 py-0.2 rounded-full font-black">NEW</span>
+                                <span className="text-[7px] bg-[#001f54] text-white px-1.5 py-0.2 rounded-full font-black uppercase">NEW</span>
                               )}
                             </div>
-                            <p className="text-[10px] text-slate-500 truncate">{item.tag}</p>
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{item.tag}</p>
                           </div>
-                          <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                          <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         </Link>
                       );
                     })}
@@ -456,12 +499,23 @@ export default function Navbar() {
               </div>
 
               {/* Mobile CTA */}
-              <div className="pt-6 border-t border-slate-200 dark:border-slate-800 mt-6 space-y-3">
+              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 space-y-2.5">
+                <div className="flex items-center justify-around py-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <a href="tel:+62895428183064" className="flex items-center gap-1 hover:text-[#001f54] dark:hover:text-blue-400">
+                    <Phone className="w-3 h-3 text-[#001f54] dark:text-blue-400" />
+                    <span>0895-4281-83064</span>
+                  </a>
+                  <span>•</span>
+                  <a href="mailto:aethernusantara@gmail.com" className="flex items-center gap-1 hover:text-[#001f54] dark:hover:text-blue-400">
+                    <Mail className="w-3 h-3 text-[#001f54] dark:text-blue-400" />
+                    <span>Email</span>
+                  </a>
+                </div>
                 <a
                   href="https://wa.me/62895428183064"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#001f54] hover:bg-[#001438] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#001f54]/30"
+                  className="w-full py-3 px-4 rounded-xl bg-[#001f54] hover:bg-[#001438] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#001f54]/30 active:scale-95 transition-all"
                 >
                   <Send className="w-4 h-4 rotate-45" />
                   Hubungi
