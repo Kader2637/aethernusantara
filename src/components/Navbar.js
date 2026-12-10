@@ -160,30 +160,13 @@ export default function Navbar() {
         {/* 2. MAIN NAVBAR: FIXED CONTAINER */}
         <div className="w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200/90 dark:border-slate-800 shadow-sm transition-colors duration-300">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-2.5 sm:py-3 flex items-center justify-between">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
-          <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#001f54] p-[1.5px] transition-transform duration-300 group-hover:scale-105 shadow-md shadow-[#001f54]/20 shrink-0">
-            <div className="w-full h-full bg-white dark:bg-slate-950 rounded-[10px] flex items-center justify-center overflow-hidden">
-              <img
-                src="/logo.png"
-                alt="AETHER NUSANTARA"
-                className="w-6 h-6 sm:w-7 sm:h-7 object-contain drop-shadow"
-              />
-            </div>
-          </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-1 leading-none">
-              <span className="text-sm sm:text-base font-black tracking-wider text-slate-900 dark:text-white uppercase font-sans">
-                AETHER
-              </span>
-              <span className="text-sm sm:text-base font-black tracking-wider text-[#001f54] dark:text-blue-400 uppercase">
-                NUSANTARA
-              </span>
-            </div>
-            <span className="hidden sm:block text-[9px] font-bold text-slate-500 dark:text-slate-400 tracking-[0.2em] uppercase mt-1">
-              Creative Tech Studio
-            </span>
-          </div>
+        {/* Brand */}
+        <Link href="/" className="flex items-center group shrink-0" aria-label="Aether Nusantara - Beranda">
+          <img
+            src="/logo.png"
+            alt="Aether Nusantara"
+            className="h-12 sm:h-14 w-auto object-contain dark:brightness-0 dark:invert"
+          />
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -204,9 +187,16 @@ export default function Navbar() {
             className="relative"
             onMouseEnter={() => setIsServicesOpen(true)}
             onMouseLeave={() => setIsServicesOpen(false)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setIsServicesOpen(false);
+            }}
           >
             <Link
               href="/jasa"
+              onFocus={() => setIsServicesOpen(true)}
+              aria-haspopup="true"
+              aria-expanded={isServicesOpen}
+              aria-controls="services-mega-menu"
               className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all duration-200 flex items-center gap-1.5 ${
                 pathname.startsWith("/jasa")
                   ? "text-[#001f54] dark:text-blue-400 font-black"
@@ -229,6 +219,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 8, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
+                  id="services-mega-menu"
                   className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-[560px] p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-2xl z-50"
                 >
                   <div className="flex items-center justify-between pb-2.5 px-2 border-b border-slate-100 dark:border-slate-800 mb-2">
@@ -364,8 +355,10 @@ export default function Navbar() {
           {/* Mobile Menu Hamburger */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation-panel"
+            aria-label={isMobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
             className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 active:scale-95 transition-transform"
-            aria-label="Menu"
           >
             {isMobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
           </button>
@@ -390,18 +383,22 @@ export default function Navbar() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              id="mobile-navigation-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu navigasi"
+              onKeyDown={(event) => {
+                if (event.key === "Escape") setIsMobileMenuOpen(false);
+              }}
               className="absolute right-0 top-0 bottom-0 w-full max-w-[320px] sm:max-w-sm bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto shadow-2xl text-slate-900 dark:text-slate-100"
             >
               <div className="space-y-5 pt-2">
                 <div className="flex items-center justify-between pb-3.5 border-b border-slate-200 dark:border-slate-800">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-[#001f54] p-[1px] flex items-center justify-center">
-                      <div className="w-full h-full bg-white dark:bg-slate-950 rounded-[7px] flex items-center justify-center overflow-hidden">
-                        <img src="/logo.png" alt="Logo" className="w-5 h-5 object-contain" />
-                      </div>
-                    </div>
-                    <span className="font-black text-xs sm:text-sm uppercase tracking-wider">AETHER NUSANTARA</span>
-                  </div>
+                  <img
+                    src="/logo.png"
+                    alt="Aether Nusantara"
+                    className="h-10 w-auto object-contain dark:brightness-0 dark:invert"
+                  />
                   <div className="flex items-center gap-1.5">
                     {mounted && (
                       <button

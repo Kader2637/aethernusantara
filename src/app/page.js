@@ -1,7 +1,7 @@
 "use client";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "@/context/ThemeContext";
 import {
   Globe,
@@ -130,57 +130,44 @@ function SmokeEffect({ rocketRef }) {
   return <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none w-full h-full z-0" />;
 }
 
-// 2026 Typewriter Effect Component
-function TypewriterServices() {
-  const words = [
-    "Transformasi Digital Bisnis Anda",
-    "Arsitektur Web Modern & Cepat",
-    "Aplikasi Mobile iOS & Android",
-    "Jastip Laptop 50+ Titik QC",
-    "Service HP Android Bergaransi"
-  ];
+const SERVICE_PHRASES = [
+  "Transformasi Digital Bisnis Anda",
+  "Arsitektur Web Modern & Cepat",
+  "Aplikasi Mobile iOS & Android",
+  "Jastip Laptop 50+ Titik QC",
+  "Service HP Android Bergaransi",
+];
 
+function TypewriterServices() {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const [currentText, setCurrentText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [blink, setBlink] = useState(true);
 
   useEffect(() => {
-    const blinkInterval = setInterval(() => setBlink((v) => !v), 500);
-    return () => clearInterval(blinkInterval);
+    const interval = setInterval(() => {
+      setCurrentWordIndex((index) => (index + 1) % SERVICE_PHRASES.length);
+    }, 3200);
+
+    return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const fullText = words[currentWordIndex];
-    let timeout;
-
-    if (!isDeleting && currentText === fullText) {
-      timeout = setTimeout(() => setIsDeleting(true), 2200);
-    } else if (isDeleting && currentText === "") {
-      setIsDeleting(false);
-      setCurrentWordIndex((prev) => (prev + 1) % words.length);
-    } else {
-      const speed = isDeleting ? 30 : 65;
-      timeout = setTimeout(() => {
-        setCurrentText((prev) =>
-          isDeleting
-            ? fullText.substring(0, prev.length - 1)
-            : fullText.substring(0, prev.length + 1)
-        );
-      }, speed);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [currentText, isDeleting, currentWordIndex]);
-
   return (
-    <span className="inline-flex items-center text-[#013494] dark:text-blue-400 font-black min-h-[1.25em]">
-      <span>{currentText || "\u00A0"}</span>
-      <span
-        className={`inline-block w-[3px] h-[0.9em] ml-1.5 bg-[#013494] dark:bg-blue-400 rounded-sm ${
-          blink ? "opacity-100" : "opacity-0"
-        }`}
-      />
+    <span className="inline-grid align-bottom" aria-live="polite" aria-atomic="true">
+      <span className="invisible col-start-1 row-start-1" aria-hidden="true">
+        {SERVICE_PHRASES.reduce((longest, phrase) => (
+          phrase.length > longest.length ? phrase : longest
+        ))}
+      </span>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={currentWordIndex}
+          initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="col-start-1 row-start-1 font-black text-[#001f54] dark:text-blue-400"
+        >
+          {SERVICE_PHRASES[currentWordIndex]}
+        </motion.span>
+      </AnimatePresence>
     </span>
   );
 }
@@ -425,8 +412,8 @@ export default function Home() {
       >
         {/* Subtle Tech Grids & Ambient Lights for Light Theme */}
         <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1.2px,transparent_1.2px)] dark:bg-[radial-gradient(#334155_1.2px,transparent_1.2px)] [background-size:28px_28px] opacity-70 dark:opacity-30 pointer-events-none -z-0" />
-        <div className="absolute top-1/4 left-1/4 -translate-x-1/2 w-[550px] h-[550px] bg-[#013494]/10 dark:bg-[#013494]/20 rounded-full blur-[140px] pointer-events-none -z-0" />
-        <div className="absolute bottom-1/4 right-1/4 translate-x-1/3 w-[500px] h-[500px] bg-[#013494]/6 dark:bg-[#013494]/12 rounded-full blur-[140px] pointer-events-none -z-0" />
+        <div className="absolute top-1/4 left-1/4 -translate-x-1/2 w-[550px] h-[550px] bg-[#001f54]/10 dark:bg-[#001f54]/20 rounded-full blur-[140px] pointer-events-none -z-0" />
+        <div className="absolute bottom-1/4 right-1/4 translate-x-1/3 w-[500px] h-[500px] bg-[#001f54]/6 dark:bg-[#001f54]/12 rounded-full blur-[140px] pointer-events-none -z-0" />
 
         <div className="relative w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8 z-10">
           {/* Left Column: Headlines & Actions (Coordinated Entrance after Splash Screen) */}
@@ -437,10 +424,10 @@ export default function Home() {
             className="w-full lg:w-1/2 flex flex-col items-start text-left"
           >
             {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-[#013494]/20 dark:border-[#013494]/30 text-slate-700 dark:text-slate-300 text-xs font-bold tracking-wide mb-6 shadow-2xs">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-[#001f54]/20 dark:border-[#001f54]/30 text-slate-700 dark:text-slate-300 text-xs font-bold tracking-wide mb-6 shadow-2xs">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#013494]/60 dark:bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#013494] dark:bg-blue-400"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#001f54]/60 dark:bg-blue-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#001f54] dark:bg-blue-400"></span>
               </span>
               <span>Software House & Digital Transformation Partner</span>
             </div>
@@ -467,15 +454,15 @@ export default function Home() {
                 <span>Lihat Portfolio</span>
               </Link>
 
-              {/* Button 2: Primary #013494 Pill with Circular Arrow */}
+              {/* Button 2: Primary #001f54 Pill with Circular Arrow */}
               <a
                 href="https://wa.me/62895428183064"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 sm:gap-3 pl-4 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full bg-[#013494] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-[#013494]/30 transition-all active:scale-95 group"
+                className="inline-flex items-center justify-center gap-2 sm:gap-3 pl-4 sm:pl-6 pr-1.5 sm:pr-2 py-1.5 sm:py-2 rounded-full bg-[#001f54] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-[#001f54]/30 transition-all active:scale-95 group"
               >
                 <span>Hubungi</span>
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#013494] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white text-[#001f54] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
                   <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
               </a>
@@ -484,11 +471,11 @@ export default function Home() {
             {/* Micro Trust Indicators */}
             <div className="mt-6 sm:mt-10 pt-4 sm:pt-6 border-t border-slate-200 dark:border-slate-800 w-full flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 text-xs text-slate-500 dark:text-slate-400">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#013494] dark:text-blue-400" />
+                <CheckCircle2 className="w-4 h-4 text-[#001f54] dark:text-blue-400" />
                 <span>Konsultasi & Garansi Resmi</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#013494] dark:text-blue-400" />
+                <CheckCircle2 className="w-4 h-4 text-[#001f54] dark:text-blue-400" />
                 <span>Inspeksi QC 50+ Titik Hardware</span>
               </div>
             </div>
@@ -504,8 +491,8 @@ export default function Home() {
             {/* Particle Canvas */}
             <SmokeEffect rocketRef={rocketRef} />
             
-            {/* Ambient Radial Soft Glow using Primary #013494 */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[480px] aspect-square rounded-full bg-[#013494]/15 dark:bg-[#013494]/20 blur-[110px] -z-10 animate-pulse pointer-events-none" />
+            {/* Ambient Radial Soft Glow using Primary #001f54 */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[480px] aspect-square rounded-full bg-[#001f54]/15 dark:bg-[#001f54]/20 blur-[110px] -z-10 animate-pulse pointer-events-none" />
 
             {/* Ground Plane Depth Shadow */}
             <div
@@ -520,11 +507,11 @@ export default function Home() {
               initial={{ opacity: 0, y: -20, scale: 0.9 }}
               animate={splashFinished ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -20, scale: 0.9 }}
               transition={{ duration: 0.6, delay: 0.35, ease: "easeOut" }}
-              className="absolute top-1 left-0 sm:top-6 sm:left-6 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-[#013494]/20 dark:border-slate-800 backdrop-blur-md shadow-xl flex items-center gap-2 text-[10px] sm:text-xs font-bold text-slate-800 dark:text-white z-30 transition-transform duration-75 pointer-events-none"
+              className="absolute top-1 left-0 sm:top-6 sm:left-6 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-[#001f54]/20 dark:border-slate-800 backdrop-blur-md shadow-xl flex items-center gap-2 text-[10px] sm:text-xs font-bold text-slate-800 dark:text-white z-30 transition-transform duration-75 pointer-events-none"
               style={{ transformStyle: "preserve-3d" }}
             >
-              <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#013494] dark:bg-blue-400 animate-ping" />
-              <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#013494] dark:text-blue-400" />
+              <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#001f54] dark:bg-blue-400 animate-ping" />
+              <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#001f54] dark:text-blue-400" />
               <span>Next.js 16 & Mobile Apps</span>
             </motion.div>
 
@@ -536,7 +523,7 @@ export default function Home() {
               className="absolute bottom-1 right-0 sm:bottom-6 sm:right-6 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/80 dark:border-slate-800 backdrop-blur-md shadow-xl flex items-center gap-2 text-[10px] sm:text-xs font-bold text-slate-800 dark:text-white z-30 transition-transform duration-75 pointer-events-none"
               style={{ transformStyle: "preserve-3d" }}
             >
-              <Wrench className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#013494] dark:text-blue-400" />
+              <Wrench className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#001f54] dark:text-blue-400" />
               <span>LCD, Baterai & Kamera HP</span>
             </motion.div>
 
@@ -545,10 +532,10 @@ export default function Home() {
               initial={{ opacity: 0, x: 20, scale: 0.9 }}
               animate={splashFinished ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 20, scale: 0.9 }}
               transition={{ duration: 0.6, delay: 0.55, ease: "easeOut" }}
-              className="absolute top-12 right-2 sm:right-8 px-3.5 py-1.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-[#013494]/20 dark:border-slate-800 backdrop-blur-md shadow-xl hidden sm:flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white z-30 transition-transform duration-75 pointer-events-none"
+              className="absolute top-12 right-2 sm:right-8 px-3.5 py-1.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-[#001f54]/20 dark:border-slate-800 backdrop-blur-md shadow-xl hidden sm:flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white z-30 transition-transform duration-75 pointer-events-none"
               style={{ transformStyle: "preserve-3d" }}
             >
-              <Zap className="w-3.5 h-3.5 text-[#013494] dark:text-blue-400" />
+              <Zap className="w-3.5 h-3.5 text-[#001f54] dark:text-blue-400" />
               <span>60 FPS Dynamic Engine</span>
             </motion.div>
 
@@ -572,7 +559,7 @@ export default function Home() {
               >
                 <div
                   ref={ringBackRef}
-                  className="w-full h-full rounded-full border-2 border-dashed border-[#013494]/50 dark:border-blue-400/40"
+                  className="w-full h-full rounded-full border-2 border-dashed border-[#001f54]/50 dark:border-blue-400/40"
                   style={{ transformStyle: "preserve-3d" }}
                 />
               </div>
@@ -671,7 +658,7 @@ export default function Home() {
               >
                 <div
                   ref={ringFrontRef}
-                  className="w-full h-full rounded-full border-2 border-dashed border-[#013494]/80 dark:border-blue-400/70 shadow-[0_0_15px_rgba(1,52,148,0.5)]"
+                  className="w-full h-full rounded-full border-2 border-dashed border-[#001f54]/80 dark:border-blue-400/70 shadow-[0_0_15px_rgba(1,52,148,0.5)]"
                   style={{ transformStyle: "preserve-3d" }}
                 >
                   {/* Orbiting Satellite Glow Bead on Front Arc crossing over the rocket */}
@@ -692,7 +679,7 @@ export default function Home() {
       <motion.section
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.5 }}
         className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 py-10 px-6"
       >
@@ -702,17 +689,17 @@ export default function Home() {
               key={idx}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.1 }}
               className="flex flex-col items-center group"
             >
-              <span className="text-3xl sm:text-5xl font-black text-slate-950 dark:text-white group-hover:text-[#013494] dark:group-hover:text-blue-400 transition-colors">
+              <span className="text-3xl sm:text-5xl font-black text-slate-950 dark:text-white group-hover:text-[#001f54] dark:group-hover:text-blue-400 transition-colors">
                 {item.value}
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest font-bold mt-2">
                 {item.label}
               </span>
-              <div className="w-8 h-1 bg-[#013494]/20 group-hover:bg-[#013494] dark:group-hover:bg-blue-400 rounded-full mt-2 transition-colors" />
+              <div className="w-8 h-1 bg-[#001f54]/20 group-hover:bg-[#001f54] dark:group-hover:bg-blue-400 rounded-full mt-2 transition-colors" />
             </motion.div>
           ))}
         </div>
@@ -722,12 +709,12 @@ export default function Home() {
       <motion.section
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.5 }}
         className="py-12 border-b border-slate-200 dark:border-slate-800/60 bg-slate-50 dark:bg-slate-950 overflow-hidden relative"
       >
         <div className="max-w-7xl mx-auto px-6 mb-5 text-center">
-          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#013494] dark:text-blue-400">
+          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#001f54] dark:text-blue-400">
             Teknologi & Standar Industri yang Kami Gunakan
           </p>
         </div>
@@ -740,7 +727,7 @@ export default function Home() {
             {[...tools, ...tools].map((item, idx) => (
               <div
                 key={idx}
-                className="shrink-0 flex items-center gap-3 px-5 py-3 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold shadow-2xs hover:border-[#013494]/50 transition-colors"
+                className="shrink-0 flex items-center gap-3 px-5 py-3 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold shadow-2xs hover:border-[#001f54]/50 transition-colors"
               >
                 <img src={item.icon} alt={item.name} className="w-5 h-5 object-contain" />
                 <span>{item.name}</span>
@@ -755,23 +742,23 @@ export default function Home() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
           className="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 sm:mb-16 gap-6"
         >
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#013494]/10 border border-[#013494]/20 text-[#013494] dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#001f54]/10 border border-[#001f54]/20 text-[#001f54] dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               5 Pilar Layanan Utama
             </div>
             <h2 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white uppercase italic tracking-tight">
               Katalog Solusi <br />
-              <span className="text-[#013494] dark:text-blue-400">AETHER NUSANTARA</span>
+              <span className="text-[#001f54] dark:text-blue-400">AETHER NUSANTARA</span>
             </h2>
           </div>
           <Link
             href="/jasa"
-            className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#013494] dark:text-blue-400 hover:underline transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#001f54] dark:text-blue-400 hover:underline transition-colors"
           >
             <span>Buka Semua Halaman Layanan</span>
             <ArrowRight className="w-4 h-4" />
@@ -787,33 +774,34 @@ export default function Home() {
                 key={idx}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
                 whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.985 }}
                 className={`rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between border transition-all duration-300 shadow-sm hover:shadow-xl ${
                   svc.isNew
-                    ? "bg-white dark:bg-slate-900/90 border-[#013494]/40 hover:border-[#013494]"
-                    : "bg-white dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 hover:border-[#013494]/40 dark:hover:border-slate-700"
+                    ? "bg-white dark:bg-slate-900/90 border-[#001f54]/40 hover:border-[#001f54]"
+                    : "bg-white dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 hover:border-[#001f54]/40 dark:hover:border-slate-700"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-5 sm:mb-6">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 border border-[#013494]/20 dark:border-[#013494]/30 shadow-2xs">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center bg-[#001f54]/10 dark:bg-[#001f54]/25 text-[#001f54] dark:text-blue-400 border border-[#001f54]/20 dark:border-[#001f54]/30 shadow-2xs">
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full ${
                       svc.isNew
-                        ? "bg-[#013494] text-white"
+                        ? "bg-[#001f54] text-white"
                         : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
                     }`}>
                       {svc.tag}
                     </span>
                   </div>
 
-                  <span className="text-[10px] font-bold text-[#013494] dark:text-blue-400 uppercase tracking-widest block mb-1">
+                  <span className="text-[10px] font-bold text-[#001f54] dark:text-blue-400 uppercase tracking-widest block mb-1">
                     {svc.category}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2 sm:mb-3 hover:text-[#013494] dark:hover:text-blue-400 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2 sm:mb-3 hover:text-[#001f54] dark:hover:text-blue-400 transition-colors">
                     {svc.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
@@ -827,7 +815,7 @@ export default function Home() {
                   </span>
                   <Link
                     href={svc.href}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#013494] hover:bg-[#012873] text-white flex items-center justify-center shadow-md shadow-[#013494]/25 hover:scale-105 active:scale-95 transition-all"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#001f54] hover:bg-[#012873] text-white flex items-center justify-center shadow-md shadow-[#001f54]/25 hover:scale-105 active:scale-95 transition-all"
                   >
                     <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -846,29 +834,30 @@ export default function Home() {
                 key={idx}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: 0.45 + idx * 0.15 }}
                 whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.985 }}
                 className={`w-full md:w-[calc((100%-3rem)/3)] rounded-3xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between border transition-all duration-300 shadow-sm hover:shadow-xl ${
                   svc.isNew
-                    ? "bg-white dark:bg-slate-900/90 border-[#013494]/40 hover:border-[#013494]"
-                    : "bg-white dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 hover:border-[#013494]/40 dark:hover:border-slate-700"
+                    ? "bg-white dark:bg-slate-900/90 border-[#001f54]/40 hover:border-[#001f54]"
+                    : "bg-white dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 hover:border-[#001f54]/40 dark:hover:border-slate-700"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-5 sm:mb-6">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 border border-[#013494]/20 dark:border-[#013494]/30 shadow-2xs">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center bg-[#001f54]/10 dark:bg-[#001f54]/25 text-[#001f54] dark:text-blue-400 border border-[#001f54]/20 dark:border-[#001f54]/30 shadow-2xs">
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
-                    <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#013494] text-white">
+                    <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#001f54] text-white">
                       {svc.tag}
                     </span>
                   </div>
 
-                  <span className="text-[10px] font-bold text-[#013494] dark:text-blue-400 uppercase tracking-widest block mb-1">
+                  <span className="text-[10px] font-bold text-[#001f54] dark:text-blue-400 uppercase tracking-widest block mb-1">
                     {svc.category}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2 sm:mb-3 hover:text-[#013494] dark:hover:text-blue-400 transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2 sm:mb-3 hover:text-[#001f54] dark:hover:text-blue-400 transition-colors">
                     {svc.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
@@ -882,7 +871,7 @@ export default function Home() {
                   </span>
                   <Link
                     href={svc.href}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#013494] hover:bg-[#012873] text-white flex items-center justify-center shadow-md shadow-[#013494]/25 hover:scale-105 active:scale-95 transition-all"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#001f54] hover:bg-[#012873] text-white flex items-center justify-center shadow-md shadow-[#001f54]/25 hover:scale-105 active:scale-95 transition-all"
                   >
                     <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -900,12 +889,12 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5 }}
             className="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 sm:mb-16 gap-6"
           >
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#013494]/10 border border-[#013494]/20 text-[#013494] dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#001f54]/10 border border-[#001f54]/20 text-[#001f54] dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4">
                 <Star className="w-3.5 h-3.5" />
                 Karya Pilihan & Portofolio
               </div>
@@ -918,7 +907,7 @@ export default function Home() {
             </div>
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#013494] dark:text-blue-400 hover:underline transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#001f54] dark:text-blue-400 hover:underline transition-colors"
             >
               <span>Kunjungi Galeri Lengkap</span>
               <ArrowRight className="w-4 h-4" />
@@ -929,9 +918,9 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.15 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6 }}
-            className="rounded-3xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-[#013494]/40 shadow-xl overflow-hidden transition-all duration-300 mb-8 group"
+            className="rounded-3xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-[#001f54]/40 shadow-xl overflow-hidden transition-all duration-300 mb-8 group"
           >
             {/* macOS Browser Mockup Top Chrome */}
             <div className="px-4 sm:px-6 py-2.5 sm:py-3.5 bg-slate-100 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 sm:gap-4">
@@ -944,13 +933,13 @@ export default function Home() {
 
               {/* URL Pill Bar */}
               <div className="px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px] sm:text-[11px] font-mono text-slate-600 dark:text-slate-400 flex items-center gap-1.5 sm:gap-2 max-w-[170px] sm:max-w-xs truncate shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#013494] dark:bg-blue-400 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#001f54] dark:bg-blue-400 shrink-0" />
                 <span className="truncate">https://innovate-os.vercel.app/</span>
               </div>
 
               {/* Status Badge */}
-              <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#013494]/10 text-[#013494] dark:text-blue-400 text-[10px] font-bold tracking-wider uppercase border border-[#013494]/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#013494] dark:bg-blue-400 animate-ping" />
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-[#001f54]/10 text-[#001f54] dark:text-blue-400 text-[10px] font-bold tracking-wider uppercase border border-[#001f54]/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#001f54] dark:bg-blue-400 animate-ping" />
                 <span>Live Production</span>
               </div>
             </div>
@@ -965,7 +954,7 @@ export default function Home() {
                   className="w-full h-full object-cover object-top transition-transform duration-700 group-hover/img:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity flex items-end p-4 sm:p-6">
-                  <span className="text-[10px] sm:text-xs text-white font-bold bg-[#013494] px-3 py-1.5 rounded-full shadow-lg">
+                  <span className="text-[10px] sm:text-xs text-white font-bold bg-[#001f54] px-3 py-1.5 rounded-full shadow-lg">
                     Lihat Pratinjau Langsung
                   </span>
                 </div>
@@ -974,7 +963,7 @@ export default function Home() {
               {/* Right Column: Details & Tech Telemetry */}
               <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-4 sm:space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#013494]/10 border border-[#013494]/20 text-[#013494] dark:text-blue-400 text-[10px] font-black uppercase tracking-wider mb-2 sm:mb-3">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#001f54]/10 border border-[#001f54]/20 text-[#001f54] dark:text-blue-400 text-[10px] font-black uppercase tracking-wider mb-2 sm:mb-3">
                     Flagship Innovation 2026
                   </div>
                   <h3 className="text-xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-2 sm:mb-3">
@@ -1000,11 +989,11 @@ export default function Home() {
                 {/* Realtime Performance Box */}
                 <div className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 grid grid-cols-3 gap-2 sm:gap-3 text-center">
                   <div>
-                    <span className="text-base sm:text-lg font-black text-[#013494] dark:text-blue-400 block">99.8%</span>
+                    <span className="text-base sm:text-lg font-black text-[#001f54] dark:text-blue-400 block">99.8%</span>
                     <span className="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">Lighthouse</span>
                   </div>
                   <div className="border-x border-slate-200 dark:border-slate-800">
-                    <span className="text-base sm:text-lg font-black text-[#013494] dark:text-blue-400 block">&lt; 0.8s</span>
+                    <span className="text-base sm:text-lg font-black text-[#001f54] dark:text-blue-400 block">&lt; 0.8s</span>
                     <span className="text-[9px] sm:text-[10px] text-slate-500 font-bold uppercase">Speed Index</span>
                   </div>
                   <div>
@@ -1019,7 +1008,7 @@ export default function Home() {
                     href={featuredProjects[0].link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl bg-[#013494] hover:bg-[#012873] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#013494]/25 transition-all active:scale-95"
+                    className="flex-1 py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl bg-[#001f54] hover:bg-[#012873] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#001f54]/25 transition-all active:scale-95"
                   >
                     <span>Buka Live Demo</span>
                     <ArrowUpRight className="w-4 h-4" />
@@ -1042,10 +1031,10 @@ export default function Home() {
                 key={idx}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
                 whileHover={{ y: -6 }}
-                className="rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-[#013494]/40 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                className="rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-[#001f54]/40 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group"
               >
                 <div>
                   {/* Mini macOS Browser Header */}
@@ -1065,14 +1054,14 @@ export default function Home() {
                       alt={item.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 dark:bg-slate-950/90 backdrop-blur-md border border-slate-200 dark:border-slate-800 text-[9px] font-black uppercase text-[#013494] dark:text-blue-400 tracking-wider shadow-sm">
+                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 dark:bg-slate-950/90 backdrop-blur-md border border-slate-200 dark:border-slate-800 text-[9px] font-black uppercase text-[#001f54] dark:text-blue-400 tracking-wider shadow-sm">
                       {item.tag}
                     </div>
                   </div>
 
                   {/* Info */}
                   <div className="p-5 sm:p-6">
-                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-[#013494] dark:group-hover:text-blue-400 transition-colors">
+                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-[#001f54] dark:group-hover:text-blue-400 transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4 line-clamp-2">
@@ -1088,7 +1077,7 @@ export default function Home() {
                       href={item.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#013494] dark:text-blue-400 hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#001f54] dark:text-blue-400 hover:underline"
                     >
                       <span>Buka Live Demo</span>
                       <ArrowUpRight className="w-4 h-4" />
@@ -1112,11 +1101,11 @@ export default function Home() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
           className="text-center max-w-2xl mx-auto mb-10 sm:mb-16"
         >
-          <span className="text-[10px] font-black uppercase tracking-widest text-[#013494] dark:text-blue-400 bg-[#013494]/10 dark:bg-[#013494]/20 px-3.5 py-1.5 rounded-full border border-[#013494]/20 dark:border-[#013494]/30">
+          <span className="text-[10px] font-black uppercase tracking-widest text-[#001f54] dark:text-blue-400 bg-[#001f54]/10 dark:bg-[#001f54]/20 px-3.5 py-1.5 rounded-full border border-[#001f54]/20 dark:border-[#001f54]/30">
             Nilai Keunggulan
           </span>
           <h2 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white mt-4 uppercase italic">
@@ -1151,12 +1140,12 @@ export default function Home() {
                 key={idx}
                 initial={{ opacity: 0, y: 35 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
                 whileHover={{ y: -6 }}
-                className="p-5 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#013494]/40 dark:hover:border-slate-700 transition-colors"
+                className="p-5 sm:p-8 rounded-3xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-[#001f54]/40 dark:hover:border-slate-700 transition-colors"
               >
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 flex items-center justify-center mb-5 sm:mb-6">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#001f54]/10 dark:bg-[#001f54]/25 text-[#001f54] dark:text-blue-400 flex items-center justify-center mb-5 sm:mb-6">
                   <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mb-2 sm:mb-3">{item.title}</h3>
@@ -1174,11 +1163,11 @@ export default function Home() {
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 30 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6 }}
           className="rounded-3xl bg-slate-900 text-white p-6 sm:p-12 lg:p-16 text-center relative overflow-hidden shadow-2xl border border-slate-800"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#013494]/30 border border-[#013494]/40 text-blue-300 text-[10px] font-black uppercase tracking-widest mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#001f54]/30 border border-[#001f54]/40 text-blue-300 text-[10px] font-black uppercase tracking-widest mb-6">
             <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
             Mulai Transformasi Digital Anda
           </div>
@@ -1197,7 +1186,7 @@ export default function Home() {
               href="https://wa.me/62895428183064"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#013494] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-[#013494]/35 transition-all active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#001f54] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-[#001f54]/35 transition-all active:scale-95"
             >
               <Send className="w-4 h-4 rotate-45" />
               <span>Hubungi</span>

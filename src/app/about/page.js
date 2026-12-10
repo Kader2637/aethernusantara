@@ -149,7 +149,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center gap-3 shadow-sm">
-                <Globe className="w-5 h-5 text-[#013494] dark:text-blue-400" />
+                <Globe className="w-5 h-5 text-[#001f54] dark:text-blue-400" />
                 <div>
                   <p className="text-xs font-bold text-slate-900 dark:text-white">Jangkauan Nasional</p>
                   <p className="text-[10px] text-slate-400">Seluruh Indonesia</p>
@@ -197,7 +197,7 @@ export default function AboutPage() {
           {team.map((member, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+              className="interactive-card p-6 rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 font-black text-lg flex items-center justify-center mb-6 shadow-sm border border-slate-200 dark:border-slate-700">

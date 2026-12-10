@@ -11,6 +11,7 @@ export const metadata = {
     template: "%s | AETHER NUSANTARA"
   },
   description: "Creative Tech Studio & Digital Innovation Agency di Indonesia. Menghadirkan solusi Web Development, Mobile App iOS & Android, UI/UX Design, Jastip Pembelian Laptop 50+ Titik QC, dan Service HP Android bergaransi.",
+  alternates: { canonical: "/" },
   keywords: [
     "Aether Nusantara",
     "Jasa Website Malang",
@@ -24,18 +25,24 @@ export const metadata = {
     "UI/UX Design Studio"
   ],
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
   },
   openGraph: {
     title: "AETHER NUSANTARA | Beyond Code, Beyond Creation",
     description: "Ekosistem Inovasi Digital. Solusi Web Dev, Mobile App, UI/UX Design, Jastip Laptop 50+ Titik QC, dan Service HP Android.",
     url: "https://aethernusantara.web.id/",
     siteName: "AETHER NUSANTARA",
-    images: [{ url: "/logo.png", width: 800, height: 800 }],
+    images: [{ url: "/banners/home.png", width: 1200, height: 630, alt: "Aether Nusantara - Beyond Code, Beyond Creation" }],
     locale: "id_ID",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AETHER NUSANTARA | Beyond Code, Beyond Creation",
+    description: "Ekosistem Inovasi Digital. Solusi Web Dev, Mobile App, UI/UX Design, Jastip Laptop 50+ Titik QC, dan Service HP Android.",
+    images: ["/banners/home.png"],
   },
 };
 
@@ -45,7 +52,6 @@ export default function RootLayout({ children }) {
     "@type": "Organization",
     "name": "Aether Nusantara",
     "url": "https://aethernusantara.web.id",
-    "logo": "https://aethernusantara.web.id/logo.png",
     "email": "aethernusantara@gmail.com",
     "telephone": "+62895428183064",
     "description": "Ekosistem Inovasi Digital & Creative Tech Studio di Indonesia. Spesialis Web Development, Mobile App Development, UI/UX Design, Jastip Laptop QC, dan Service HP Android.",

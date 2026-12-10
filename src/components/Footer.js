@@ -42,7 +42,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/contact"
-              className="px-6 py-3 rounded-full bg-[#013494] hover:bg-[#012873] text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-[#013494]/25 transition-all duration-200 active:scale-95 flex items-center gap-1.5"
+              className="px-6 py-3 rounded-full bg-[#001f54] hover:bg-[#012873] text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-[#001f54]/25 transition-all duration-200 active:scale-95 flex items-center gap-1.5"
             >
               Mulai Konsultasi
               <ArrowUpRight className="w-4 h-4" />
@@ -53,7 +53,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="px-6 py-3 rounded-full bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 shadow-sm flex items-center gap-2"
             >
-              <Phone className="w-3.5 h-3.5 text-[#013494] dark:text-blue-400" />
+              <Phone className="w-3.5 h-3.5 text-[#001f54] dark:text-blue-400" />
               <span>Hubungi</span>
             </a>
           </div>
@@ -66,14 +66,9 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="lg:col-span-5 flex flex-col items-start gap-4">
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#013494] to-cyan-500 p-[1.5px] shadow-md shadow-[#013494]/20">
-                <div className="w-full h-full bg-white dark:bg-slate-950 rounded-[10px] flex items-center justify-center">
-                  <img src="/logo.png" alt="Aether Logo" className="w-7 h-7 object-contain" />
-                </div>
-              </div>
               <div>
                 <p className="text-base font-black tracking-wider text-slate-900 dark:text-white uppercase leading-none">
-                  AETHER <span className="text-[#013494] dark:text-blue-400">NUSANTARA</span>
+                  AETHER <span className="text-[#001f54] dark:text-blue-400">NUSANTARA</span>
                 </p>
                 <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-1">
                   Creative Tech Studio
@@ -87,8 +82,8 @@ export default function Footer() {
 
             <div className="flex items-center gap-3 mt-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px] font-bold text-slate-700 dark:text-slate-300">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#013494] dark:bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#013494] dark:bg-blue-400"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#001f54] dark:bg-blue-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#001f54] dark:bg-blue-400"></span>
               </span>
               <span>Open for New Projects & Service • 2026 Ready</span>
             </div>

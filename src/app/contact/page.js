@@ -101,7 +101,7 @@ export default function ContactPage() {
                     href="https://wa.me/62895428183064"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 transition-colors group"
+                    className="interactive-card flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 transition-colors group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-blue-600/10 dark:bg-blue-600/20 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                       <Phone className="w-5 h-5" />
@@ -118,7 +118,7 @@ export default function ContactPage() {
 
                   <a
                     href="mailto:aethernusantara@gmail.com"
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 transition-colors group"
+                    className="interactive-card flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 transition-colors group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                       <Mail className="w-5 h-5" />
@@ -148,7 +148,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
-                    <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#013494] dark:text-blue-400 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#001f54] dark:text-blue-400 flex items-center justify-center shrink-0">
                       <Clock className="w-5 h-5" />
                     </div>
                     <div>
@@ -170,15 +170,15 @@ export default function ContactPage() {
                 </h4>
                 <div className="space-y-3 text-xs text-slate-300">
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#013494] dark:text-blue-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#001f54] dark:text-blue-400 shrink-0 mt-0.5" />
                     <span>Konsultasi awal & diagnosa kebutuhan 100% gratis</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#013494] dark:text-blue-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#001f54] dark:text-blue-400 shrink-0 mt-0.5" />
                     <span>Transparansi estimasi biaya tanpa biaya tersembunyi</span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#013494] dark:text-blue-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#001f54] dark:text-blue-400 shrink-0 mt-0.5" />
                     <span>Garansi kualitas, revisi kode, & garansi sparepart</span>
                   </div>
                 </div>

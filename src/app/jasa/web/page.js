@@ -2,6 +2,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { activateOnKeyboard } from "@/lib/keyboardActivation";
+import { useEscapeDismiss } from "@/hooks/useEscapeDismiss";
 import { 
   Globe, 
   Send, 
@@ -14,6 +16,7 @@ import {
 
 export default function JasaWebPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  useEscapeDismiss(isModalOpen, setIsModalOpen);
   const [selectedService, setSelectedService] = useState({ title: "", price: 0 });
   const [formData, setFormData] = useState({ name: "", desc: "", offer: "" });
   const [errorPrice, setErrorPrice] = useState(false);
@@ -119,7 +122,7 @@ export default function JasaWebPage() {
             <span>Skor PageSpeed 95+</span>
           </div>
           <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#013494] dark:text-blue-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#001f54] dark:text-blue-400" />
             <span>Clean Code & SEO Friendly</span>
           </div>
           <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
@@ -141,7 +144,11 @@ export default function JasaWebPage() {
                 <div
                   key={svc.id}
                   onClick={() => handleOpenModal(svc)}
-                  className="md:col-span-2 lg:col-span-3 rounded-3xl bg-white dark:bg-slate-900/60 border border-blue-500/30 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 hover:border-blue-500 cursor-pointer transition-all duration-300 shadow-xl"
+                  onKeyDown={(event) => activateOnKeyboard(event, () => handleOpenModal(svc))}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Pilih layanan ${svc.title}`}
+                  className="interactive-card md:col-span-2 lg:col-span-3 rounded-3xl bg-white dark:bg-slate-900/60 border border-blue-500/30 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 hover:border-blue-500 cursor-pointer transition-all duration-300 shadow-xl"
                 >
                   <div className="flex items-start md:items-center gap-5">
                     <div className="w-16 h-16 rounded-2xl bg-blue-600/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center text-3xl shrink-0">
@@ -162,9 +169,9 @@ export default function JasaWebPage() {
 
                   <div className="shrink-0 flex flex-col sm:flex-row md:flex-col items-start md:items-end gap-3 w-full md:w-auto border-t md:border-t-0 border-slate-200 dark:border-slate-800 pt-4 md:pt-0">
                     <span className="text-2xl font-black text-slate-900 dark:text-white">Fleksibel</span>
-                    <button className="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-blue-500/20">
+                    <span className="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-blue-500/20">
                       Diskusikan Kebutuhan
-                    </button>
+                    </span>
                   </div>
                 </div>
               );
@@ -174,7 +181,11 @@ export default function JasaWebPage() {
               <div
                 key={svc.id}
                 onClick={() => handleOpenModal(svc)}
-                className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between border cursor-pointer transition-all duration-300 group shadow-sm hover:shadow-xl hover:-translate-y-1 ${
+                onKeyDown={(event) => activateOnKeyboard(event, () => handleOpenModal(svc))}
+                role="button"
+                tabIndex={0}
+                aria-label={`Pilih layanan ${svc.title}`}
+                className={`interactive-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border cursor-pointer transition-all duration-300 group shadow-sm hover:shadow-xl hover:-translate-y-1 ${
                   isFeatured
                     ? "bg-white dark:bg-slate-900/80 border-blue-500/40 hover:border-blue-500 shadow-blue-500/5"
                     : "bg-white dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700"
@@ -236,6 +247,9 @@ export default function JasaWebPage() {
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Formulir pemesanan web development"
               className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto text-slate-900 dark:text-slate-100"
             >
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-6">

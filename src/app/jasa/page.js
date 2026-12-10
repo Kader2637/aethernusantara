@@ -26,8 +26,8 @@ export default function JasaHubPage() {
       subtitle: "Arsitektur Kode Cepat, Responsif & Skalabel",
       desc: "Layanan pembuatan website kustom dengan teknologi mutakhir: Next.js 16, React 19, Tailwind CSS, hingga database Supabase. Dari landing page berkonversi tinggi, company profile interaktif, hingga web app dashboard yang kompleks.",
       icon: Globe,
-      color: "from-[#013494] to-indigo-600",
-      accentBg: "bg-[#013494]/10 border-[#013494]/20 text-[#013494] dark:text-blue-400",
+      color: "from-[#001f54] to-indigo-600",
+      accentBg: "bg-[#001f54]/10 border-[#001f54]/20 text-[#001f54] dark:text-blue-400",
       href: "/jasa/web",
       priceStart: "Rp 75.000",
       badge: "Arsitektur Modern",
@@ -44,8 +44,8 @@ export default function JasaHubPage() {
       subtitle: "Aplikasi Native iOS & Android Responsif",
       desc: "Pengembangan aplikasi mobile lintas platform dengan performa tinggi menggunakan React Native & Flutter. Gestur halus 60fps, integrasi API cloud realtime, push notification, dan panduan lolos rilis Play Store / App Store.",
       icon: Smartphone,
-      color: "from-[#013494] to-cyan-500",
-      accentBg: "bg-[#013494]/10 border-[#013494]/20 text-[#013494] dark:text-blue-400",
+      color: "from-[#001f54] to-cyan-500",
+      accentBg: "bg-[#001f54]/10 border-[#001f54]/20 text-[#001f54] dark:text-blue-400",
       href: "/jasa/mobile",
       priceStart: "Rp 150.000",
       badge: "Cross-Platform",
@@ -83,8 +83,8 @@ export default function JasaHubPage() {
       subtitle: "Inspeksi 50+ Titik Pengujian Bebas Zonk",
       desc: "Layanan jasa titip dan pendampingan pembelian laptop bekas maupun baru. Kami menguji kondisi layar (dead pixel/bleeding), kesehatan baterai, thermal throttling, SSD health, keyboard, hingga negosiasi harga termurah.",
       icon: Laptop,
-      color: "from-[#013494] to-sky-500",
-      accentBg: "bg-[#013494]/10 border-[#013494]/20 text-[#013494] dark:text-blue-400",
+      color: "from-[#001f54] to-sky-500",
+      accentBg: "bg-[#001f54]/10 border-[#001f54]/20 text-[#001f54] dark:text-blue-400",
       href: "/jasa/laptop",
       priceStart: "Rp 50.000",
       badge: "Layanan Populer",
@@ -101,8 +101,8 @@ export default function JasaHubPage() {
       subtitle: "Ganti LCD, Ganti Baterai & Ganti Kamera",
       desc: "Layanan perbaikan teknis HP Android spesifik: khusus penggantian LCD Original/OLED, baterai baru Health 100%, dan modul kamera depan/belakang jernih bergaransi.",
       icon: Wrench,
-      color: "from-slate-800 to-[#013494]",
-      accentBg: "bg-[#013494]/10 border-[#013494]/20 text-[#013494] dark:text-blue-400",
+      color: "from-slate-800 to-[#001f54]",
+      accentBg: "bg-[#001f54]/10 border-[#001f54]/20 text-[#001f54] dark:text-blue-400",
       href: "/jasa/service-hp",
       priceStart: "Rp 100.000",
       badge: "LCD • Baterai • Kamera",
@@ -147,7 +147,7 @@ export default function JasaHubPage() {
     <main className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen font-sans selection:bg-blue-600 selection:text-white pt-20 pb-20 transition-colors duration-300">
       {/* Ambient background lights */}
       <div className="fixed inset-0 pointer-events-none z-0 tech-grid opacity-15" />
-      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-[#013494]/12 blur-[140px] rounded-full pointer-events-none z-0" />
+      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-[#001f54]/12 blur-[140px] rounded-full pointer-events-none z-0" />
 
       {/* 1. HERO SECTION - Instant Animated Entrance */}
       <section className="relative z-10 pt-16 pb-16 px-6 lg:px-12 max-w-7xl mx-auto text-center">
@@ -155,7 +155,7 @@ export default function JasaHubPage() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#013494]/10 border border-[#013494]/20 text-[#013494] dark:text-blue-400 text-xs font-bold uppercase tracking-widest mb-6"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#001f54]/10 border border-[#001f54]/20 text-[#001f54] dark:text-blue-400 text-xs font-bold uppercase tracking-widest mb-6"
         >
           <Sparkles className="w-3.5 h-3.5" />
           Ekosistem 5 Pilar Layanan Digital & Hardware
@@ -168,7 +168,7 @@ export default function JasaHubPage() {
           className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white uppercase italic leading-[1.05] mb-6"
         >
           KATALOG <br />
-          <span className="text-[#013494] dark:text-blue-400">
+          <span className="text-[#001f54] dark:text-blue-400">
             LAYANAN & SOLUSI
           </span>
         </motion.h1>
@@ -194,7 +194,7 @@ export default function JasaHubPage() {
             <span>Pengerjaan Cepat & Presisi</span>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-2xs">
-            <ShieldCheck className="w-4 h-4 text-[#013494] dark:text-blue-400" />
+            <ShieldCheck className="w-4 h-4 text-[#001f54] dark:text-blue-400" />
             <span>Garansi Kualitas & QC</span>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-2xs">
@@ -215,14 +215,15 @@ export default function JasaHubPage() {
                 key={service.id}
                 initial={{ opacity: 0, y: 35 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: idx * 0.1 }}
                 whileHover={{ y: -6 }}
-                className="rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-[#013494]/40 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl transition-all duration-300"
+                whileTap={{ scale: 0.985 }}
+                className="rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-[#001f54]/40 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl transition-all duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 border border-[#013494]/20 dark:border-[#013494]/30 shadow-2xs">
+                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#001f54]/10 dark:bg-[#001f54]/25 text-[#001f54] dark:text-blue-400 border border-[#001f54]/20 dark:border-[#001f54]/30 shadow-2xs">
                       <Icon className="w-6 h-6" />
                     </div>
                     <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${service.accentBg}`}>
@@ -258,7 +259,7 @@ export default function JasaHubPage() {
                   </div>
                   <Link
                     href={service.href}
-                    className="px-4 py-2 rounded-full bg-[#013494] hover:bg-[#012873] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-[#013494]/25 active:scale-95 transition-all"
+                    className="px-4 py-2 rounded-full bg-[#001f54] hover:bg-[#012873] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-[#001f54]/25 active:scale-95 transition-all"
                   >
                     <span>Detail</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -278,14 +279,15 @@ export default function JasaHubPage() {
                 key={service.id}
                 initial={{ opacity: 0, y: 35 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: 0.2 + idx * 0.1 }}
                 whileHover={{ y: -6 }}
-                className="w-full md:w-[calc((100%-3rem)/3)] rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-[#013494]/40 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl transition-all duration-300"
+                whileTap={{ scale: 0.985 }}
+                className="w-full md:w-[calc((100%-3rem)/3)] rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-[#001f54]/40 p-6 sm:p-8 flex flex-col justify-between shadow-2xs hover:shadow-xl transition-all duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#013494]/10 dark:bg-[#013494]/25 text-[#013494] dark:text-blue-400 border border-[#013494]/20 dark:border-[#013494]/30 shadow-2xs">
+                    <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#001f54]/10 dark:bg-[#001f54]/25 text-[#001f54] dark:text-blue-400 border border-[#001f54]/20 dark:border-[#001f54]/30 shadow-2xs">
                       <Icon className="w-6 h-6" />
                     </div>
                     <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full border ${service.accentBg}`}>
@@ -321,7 +323,7 @@ export default function JasaHubPage() {
                   </div>
                   <Link
                     href={service.href}
-                    className="px-4 py-2 rounded-full bg-[#013494] hover:bg-[#012873] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-[#013494]/25 active:scale-95 transition-all"
+                    className="px-4 py-2 rounded-full bg-[#001f54] hover:bg-[#012873] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-md shadow-[#001f54]/25 active:scale-95 transition-all"
                   >
                     <span>Detail</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -336,7 +338,7 @@ export default function JasaHubPage() {
       {/* 3. WORKFLOW TIMELINE */}
       <section className="relative z-10 px-6 lg:px-12 max-w-7xl mx-auto py-20 border-t border-slate-200 dark:border-slate-800/80">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-[10px] font-black uppercase tracking-widest text-[#013494] dark:text-blue-400 bg-[#013494]/10 dark:bg-[#013494]/20 px-3.5 py-1.5 rounded-full border border-[#013494]/20 dark:border-[#013494]/30">
+          <span className="text-[10px] font-black uppercase tracking-widest text-[#001f54] dark:text-blue-400 bg-[#001f54]/10 dark:bg-[#001f54]/20 px-3.5 py-1.5 rounded-full border border-[#001f54]/20 dark:border-[#001f54]/30">
             Proses Eksekusi
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-4 uppercase italic">
@@ -354,7 +356,7 @@ export default function JasaHubPage() {
               className="bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 p-6 rounded-3xl relative flex flex-col justify-between shadow-2xs hover:shadow-md transition-all"
             >
               <div>
-                <span className="text-3xl font-black text-[#013494] dark:text-blue-400 block mb-4 font-mono">
+                <span className="text-3xl font-black text-[#001f54] dark:text-blue-400 block mb-4 font-mono">
                   {step.step}
                 </span>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">{step.title}</h3>
@@ -386,7 +388,7 @@ export default function JasaHubPage() {
               href="https://wa.me/62895428183064"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 rounded-full bg-[#013494] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-widest transition-all active:scale-95 shadow-lg shadow-[#013494]/30 flex items-center gap-2"
+              className="px-8 py-4 rounded-full bg-[#001f54] hover:bg-[#002266] text-white font-black text-xs uppercase tracking-widest transition-all active:scale-95 shadow-lg shadow-[#001f54]/30 flex items-center gap-2"
             >
               <Send className="w-4 h-4 rotate-45" />
               <span>Hubungi</span>

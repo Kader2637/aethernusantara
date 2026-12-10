@@ -2,6 +2,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { activateOnKeyboard } from "@/lib/keyboardActivation";
+import { useEscapeDismiss } from "@/hooks/useEscapeDismiss";
 import { 
   Laptop, 
   Send, 
@@ -21,6 +23,7 @@ import {
 
 export default function JasaLaptopPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  useEscapeDismiss(isModalOpen, setIsModalOpen);
   const [selectedPackage, setSelectedPackage] = useState({ title: "", price: 0 });
   const [formData, setFormData] = useState({
     name: "",
@@ -216,7 +219,7 @@ export default function JasaLaptopPage() {
           className="flex flex-wrap items-center justify-center gap-3"
         >
           <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
-            <ShieldCheck className="w-4 h-4 text-[#013494] dark:text-blue-400" />
+            <ShieldCheck className="w-4 h-4 text-[#001f54] dark:text-blue-400" />
             <span>Inspeksi 50+ Titik Pengujian</span>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
@@ -248,7 +251,11 @@ export default function JasaLaptopPage() {
               <div
                 key={pkg.id}
                 onClick={() => handleOpenModal(pkg)}
-                className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between border cursor-pointer transition-all duration-300 group shadow-sm hover:shadow-xl hover:-translate-y-1 ${
+                onKeyDown={(event) => activateOnKeyboard(event, () => handleOpenModal(pkg))}
+                role="button"
+                tabIndex={0}
+                aria-label={`Pilih paket ${pkg.title}`}
+                className={`interactive-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border cursor-pointer transition-all duration-300 group shadow-sm hover:shadow-xl hover:-translate-y-1 ${
                   isFeatured
                     ? "bg-white dark:bg-slate-900/80 border-blue-500/40 hover:border-blue-500"
                     : "bg-white dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700"
@@ -322,7 +329,7 @@ export default function JasaLaptopPage() {
               className="p-5 rounded-2xl bg-white dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 shadow-sm"
             >
               <div className="flex items-center gap-2 mb-2">
-                <CheckCircle2 className="w-4 h-4 text-[#013494] dark:text-blue-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#001f54] dark:text-blue-400 shrink-0" />
                 <h4 className="text-sm font-black text-slate-900 dark:text-white">{item.name}</h4>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{item.detail}</p>
@@ -347,6 +354,9 @@ export default function JasaLaptopPage() {
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Formulir jastip dan inspeksi laptop"
               className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto text-slate-900 dark:text-slate-100"
             >
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-6">

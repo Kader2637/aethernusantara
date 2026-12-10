@@ -2,6 +2,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { activateOnKeyboard } from "@/lib/keyboardActivation";
+import { useEscapeDismiss } from "@/hooks/useEscapeDismiss";
 import { 
   Wrench, 
   Send, 
@@ -20,6 +22,7 @@ import {
 
 export default function JasaServiceHpPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  useEscapeDismiss(isModalOpen, setIsModalOpen);
   const [selectedService, setSelectedService] = useState({ title: "", price: 0 });
   const [formData, setFormData] = useState({ name: "", phoneModel: "", desc: "", offer: "" });
   const [errorPrice, setErrorPrice] = useState(false);
@@ -30,7 +33,7 @@ export default function JasaServiceHpPage() {
       id: 1, 
       title: "Ganti LCD & Touchscreen", 
       type: "Layar & Display OLED/IPS", 
-      icon: <Tv className="w-6 h-6 text-[#013494] dark:text-blue-400" />,
+      icon: <Tv className="w-6 h-6 text-[#001f54] dark:text-blue-400" />,
       price: 150000, 
       desc: "Solusi layar retak, garis hijau/putih, tompel hitam, atau touch macet. Menggunakan sparepart presisi bergaransi dengan pengeleman rapi.", 
       features: [
@@ -44,7 +47,7 @@ export default function JasaServiceHpPage() {
       id: 2, 
       title: "Ganti Baterai Original", 
       type: "Daya & Health 100%", 
-      icon: <BatteryCharging className="w-6 h-6 text-[#013494] dark:text-blue-400" />,
+      icon: <BatteryCharging className="w-6 h-6 text-[#001f54] dark:text-blue-400" />,
       price: 100000, 
       desc: "Atasi baterai kembung, boros drop drastis, atau mati mendadak saat 20%. Sel baterai Grade-A dengan proteksi IC original anti-panas.", 
       features: [
@@ -58,7 +61,7 @@ export default function JasaServiceHpPage() {
       id: 3, 
       title: "Ganti Modul Kamera", 
       type: "Kamera Depan / Belakang", 
-      icon: <Camera className="w-6 h-6 text-[#013494] dark:text-blue-400" />,
+      icon: <Camera className="w-6 h-6 text-[#001f54] dark:text-blue-400" />,
       price: 120000, 
       desc: "Perbaikan kamera buram, getar OIS rusak, autofokus macet, atau penggantian modul kamera depan/belakang kembali jernih seperti baru.", 
       features: [
@@ -107,19 +110,19 @@ export default function JasaServiceHpPage() {
   };
 
   return (
-    <main className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen font-sans selection:bg-[#013494] selection:text-white pt-24 pb-24 transition-colors duration-300">
+    <main className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen font-sans selection:bg-[#001f54] selection:text-white pt-24 pb-24 transition-colors duration-300">
       {/* Ambient background glows */}
       <div className="fixed inset-0 tech-grid opacity-15 pointer-events-none z-0" />
-      <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-[#013494]/10 blur-[130px] rounded-full pointer-events-none z-0" />
+      <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-[#001f54]/10 blur-[130px] rounded-full pointer-events-none z-0" />
 
       {/* Breadcrumb Navigation */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-6">
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-          <Link href="/" className="hover:text-[#013494] dark:hover:text-blue-400 transition-colors">Beranda</Link>
+          <Link href="/" className="hover:text-[#001f54] dark:hover:text-blue-400 transition-colors">Beranda</Link>
           <span>/</span>
-          <Link href="/jasa" className="hover:text-[#013494] dark:hover:text-blue-400 transition-colors">Layanan</Link>
+          <Link href="/jasa" className="hover:text-[#001f54] dark:hover:text-blue-400 transition-colors">Layanan</Link>
           <span>/</span>
-          <span className="text-[#013494] dark:text-blue-400 font-bold">Service HP Android</span>
+          <span className="text-[#001f54] dark:text-blue-400 font-bold">Service HP Android</span>
         </div>
       </div>
 
@@ -129,7 +132,7 @@ export default function JasaServiceHpPage() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#013494]/10 border border-[#013494]/20 text-[#013494] dark:text-blue-400 text-xs font-bold uppercase tracking-widest mb-6"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#001f54]/10 border border-[#001f54]/20 text-[#001f54] dark:text-blue-400 text-xs font-bold uppercase tracking-widest mb-6"
         >
           <Wrench className="w-4 h-4" />
           Spesialis Reparasi Hardware HP Android
@@ -142,7 +145,7 @@ export default function JasaServiceHpPage() {
           className="text-4xl sm:text-6xl lg:text-7xl font-black text-slate-900 dark:text-white uppercase italic tracking-tight leading-[1.05] mb-6"
         >
           SERVICE HP ANDROID <br />
-          <span className="text-[#013494] dark:text-blue-400">
+          <span className="text-[#001f54] dark:text-blue-400">
             LCD • BATERAI • KAMERA
           </span>
         </motion.h1>
@@ -173,11 +176,11 @@ export default function JasaServiceHpPage() {
         {/* Trust Badges */}
         <div className="flex flex-wrap items-center justify-center gap-3">
           <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
-            <Zap className="w-3.5 h-3.5 text-[#013494] dark:text-blue-400" />
+            <Zap className="w-3.5 h-3.5 text-[#001f54] dark:text-blue-400" />
             <span>Pengerjaan Cepat & Presisi</span>
           </div>
           <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#013494] dark:text-blue-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#001f54] dark:text-blue-400" />
             <span>Garansi Part & Bebas Masalah</span>
           </div>
           <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold shadow-sm">
@@ -195,23 +198,28 @@ export default function JasaServiceHpPage() {
               key={svc.id}
               initial={{ opacity: 0, y: 35 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: idx * 0.12 }}
               whileHover={{ y: -8 }}
+              whileTap={{ scale: 0.985 }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Pilih layanan ${svc.title}`}
               onClick={() => handleOpenModal(svc)}
-              className="rounded-3xl p-8 flex flex-col justify-between border bg-white dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 hover:border-[#013494]/60 shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group"
+              onKeyDown={(event) => activateOnKeyboard(event, () => handleOpenModal(svc))}
+              className="interactive-card rounded-3xl p-8 flex flex-col justify-between border bg-white dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 hover:border-[#001f54]/60 shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer group"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-14 h-14 rounded-2xl bg-[#013494]/10 dark:bg-[#013494]/25 border border-[#013494]/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <div className="w-14 h-14 rounded-2xl bg-[#001f54]/10 dark:bg-[#001f54]/25 border border-[#001f54]/20 flex items-center justify-center group-hover:scale-105 transition-transform">
                     {svc.icon}
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-[#013494]/10 text-[#013494] dark:text-blue-400 border border-[#013494]/20">
+                  <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-[#001f54]/10 text-[#001f54] dark:text-blue-400 border border-[#001f54]/20">
                     {svc.type}
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-[#013494] dark:group-hover:text-blue-400 transition-colors">
+                <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2 group-hover:text-[#001f54] dark:group-hover:text-blue-400 transition-colors">
                   {svc.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
@@ -222,7 +230,7 @@ export default function JasaServiceHpPage() {
                 <div className="space-y-2 mb-8 pt-4 border-t border-slate-100 dark:border-slate-800">
                   {svc.features.map((feat, fIdx) => (
                     <div key={fIdx} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#013494] dark:text-blue-400 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#001f54] dark:text-blue-400 shrink-0" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -238,7 +246,7 @@ export default function JasaServiceHpPage() {
                     {formatPrice(svc.price)}
                   </span>
                 </div>
-                <div className="px-4 py-2 rounded-full bg-[#013494] group-hover:bg-[#002266] text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-[#013494]/25 transition-colors">
+                <div className="px-4 py-2 rounded-full bg-[#001f54] group-hover:bg-[#002266] text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-[#001f54]/25 transition-colors">
                   <span>Konsultasi</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </div>
@@ -264,12 +272,15 @@ export default function JasaServiceHpPage() {
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Formulir servis HP Android"
               className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto text-slate-900 dark:text-slate-100"
             >
               <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 mb-6">
                 <div>
                   <h3 className="text-xl font-black">Formulir Servis HP Android</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Layanan: <span className="text-[#013494] dark:text-blue-400 font-bold">{selectedService.title}</span></p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Layanan: <span className="text-[#001f54] dark:text-blue-400 font-bold">{selectedService.title}</span></p>
                 </div>
                 <button
                   onClick={() => setIsModalOpen(false)}
@@ -290,7 +301,7 @@ export default function JasaServiceHpPage() {
                     placeholder="Contoh: Dimas Wahyu"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#013494] transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#001f54] transition-colors"
                   />
                 </div>
 
@@ -304,7 +315,7 @@ export default function JasaServiceHpPage() {
                     placeholder="Contoh: Xiaomi Redmi Note 12 / Samsung A54 5G"
                     value={formData.phoneModel}
                     onChange={(e) => setFormData({ ...formData, phoneModel: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#013494] transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#001f54] transition-colors"
                   />
                 </div>
 
@@ -318,7 +329,7 @@ export default function JasaServiceHpPage() {
                     placeholder="Ceritakan gejalanya (misal: layar jatuh retak, baterai drop cepat habis, modul kamera buram)..."
                     value={formData.desc}
                     onChange={(e) => setFormData({ ...formData, desc: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#013494] transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#001f54] transition-colors resize-none"
                   />
                 </div>
 
@@ -332,7 +343,7 @@ export default function JasaServiceHpPage() {
                     min="50000"
                     value={formData.offer}
                     onChange={(e) => setFormData({ ...formData, offer: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#013494] transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-[#001f54] transition-colors"
                   />
                   {errorPrice && (
                     <p className="text-xs text-red-500 mt-1">Estimasi minimal adalah Rp 50.000</p>
@@ -342,7 +353,7 @@ export default function JasaServiceHpPage() {
                 <div className="pt-4">
                   <button
                     type="submit"
-                    className="w-full py-4 rounded-xl bg-[#013494] hover:bg-[#002266] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#013494]/30 active:scale-95 transition-all"
+                    className="w-full py-4 rounded-xl bg-[#001f54] hover:bg-[#002266] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#001f54]/30 active:scale-95 transition-all"
                   >
                     <Send className="w-4 h-4" />
                     <span>Hubungi Teknisi</span>

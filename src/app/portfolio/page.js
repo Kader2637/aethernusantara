@@ -205,11 +205,19 @@ export default function PortfolioPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((item) => (
-              <div
-                key={item.id}
-                className="rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
+            <AnimatePresence mode="popLayout" initial={false}>
+              {filteredProjects.map((item) => (
+                <motion.div
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                  whileHover={{ y: -5, scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
+                  transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
+                  className="interactive-card rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                >
                 <div>
                   <div className="aspect-video relative overflow-hidden bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
                     <img
@@ -264,7 +272,7 @@ export default function PortfolioPage() {
                     </div>
                   ) : (
                     <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-[#013494] dark:text-blue-400 uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-[#001f54] dark:text-blue-400 uppercase tracking-wider">
                         Live Project
                       </span>
                       <a
@@ -279,8 +287,9 @@ export default function PortfolioPage() {
                     </div>
                   )}
                 </div>
-              </div>
-            ))}
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         )}
       </section>
